@@ -10,7 +10,7 @@ We analyze civil Automatic Dependent Surveillance-Broadcast (ADS-B) telemetry ac
 
 This work is original and not under consideration elsewhere.
 
-**AI-Use Disclosure Statement:** [CHECK: Author to complete before submission.]
+**AI-Use Disclosure Statement:** During the preparation of this work, the author used AI coding and writing assistants to help develop data-processing and visualization scripts, format LaTeX tables, and improve prose clarity. The author designed the study, performed all manual blind labelling of the 280-event reference set, verified all code, statistical outputs, citations, and claims, and takes full responsibility for the entire content of this publication.
 
 Sincerely,  
 Muhammed Zohaib (ORCID: 0009-0008-7059-5595)  

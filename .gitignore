@@ -42,6 +42,7 @@ paper/*.snm
 paper/*.synctex.gz
 paper/*.toc
 paper/*.xdv
+paper/joas_submission.zip
 
 # OS / Editor
 .DS_Store
