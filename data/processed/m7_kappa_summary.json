@@ -1,0 +1,90 @@
+{
+  "n_shared": 56,
+  "raw_agreement_rate": 0.7143,
+  "kappa_multiclass": 0.608,
+  "kappa_binary_interference": 0.7789,
+  "meets_threshold_0_6": true,
+  "n_disagreements": 16,
+  "disagreements": [
+    {
+      "sample_id": "gs_012",
+      "round1": "false-alarm-coverage",
+      "round2": "clean-normal"
+    },
+    {
+      "sample_id": "gs_032",
+      "round1": "real-spoofing",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_035",
+      "round1": "uncertain",
+      "round2": "real-jamming"
+    },
+    {
+      "sample_id": "gs_053",
+      "round1": "false-alarm-data-error",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_068",
+      "round1": "real-jamming",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_088",
+      "round1": "real-spoofing",
+      "round2": "real-jamming"
+    },
+    {
+      "sample_id": "gs_124",
+      "round1": "false-alarm-data-error",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_133",
+      "round1": "uncertain",
+      "round2": "real-jamming"
+    },
+    {
+      "sample_id": "gs_157",
+      "round1": "real-jamming",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_181",
+      "round1": "real-jamming",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_187",
+      "round1": "uncertain",
+      "round2": "clean-normal"
+    },
+    {
+      "sample_id": "gs_188",
+      "round1": "uncertain",
+      "round2": "clean-normal"
+    },
+    {
+      "sample_id": "gs_241",
+      "round1": "false-alarm-data-error",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_250",
+      "round1": "clean-normal",
+      "round2": "uncertain"
+    },
+    {
+      "sample_id": "gs_271",
+      "round1": "false-alarm-data-error",
+      "round2": "clean-normal"
+    },
+    {
+      "sample_id": "gs_277",
+      "round1": "false-alarm-data-error",
+      "round2": "uncertain"
+    }
+  ]
+}

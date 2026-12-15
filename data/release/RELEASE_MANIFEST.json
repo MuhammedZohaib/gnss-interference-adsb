@@ -1,0 +1,162 @@
+{
+  "project": "gnss-interference-adsb",
+  "version": "0.1.0",
+  "generated_utc": "2026-12-15T21:36:57.552617+00:00",
+  "config_hash": "0f4004a03d75",
+  "license_code": "MIT",
+  "license_data": "ODbL-1.0 (adsb.lol-derived aggregates only; ADS-B Exchange tables excluded pending permission)",
+  "public_tabular_source_only": "adsblol_trace",
+  "excluded_pending_permission": [
+    "adsbx_readsb_hist tabular aggregates",
+    "figures/interference_map.html (ADS-B Exchange-derived)"
+  ],
+  "privacy_audit": "PASS (zero ICAO hex, callsign, registration, or aircraft_key)",
+  "military_excluded": true,
+  "archive_filename": "gnss_adsb_aggregates_v0.1.0.zip",
+  "archive_size_bytes": 1644185,
+  "archive_size_mb": 1.568,
+  "archive_sha256": "f71d56c5ca4ab9bd43ae6b2aca4d34143fec7782383ce369f90be8ea71a7d93e",
+  "file_count": 28,
+  "files": [
+    {
+      "archive_path": "data/jamming_daily_h3_res4_adsblol_odbl.csv",
+      "size_bytes": 785702,
+      "sha256": "e2e46e1e375fb26ebb859960933bfe0f3ec99f55fe7b6196f04c4b1aef0f78f6"
+    },
+    {
+      "archive_path": "data/jamming_daily_h3_res4_adsblol_odbl.parquet",
+      "size_bytes": 84279,
+      "sha256": "04403756b23b219c2c05727704e32347aec8d85a1e4b0c16df932783e08334da"
+    },
+    {
+      "archive_path": "data/jamming_daily_h3_res5_adsblol_odbl.csv",
+      "size_bytes": 2807744,
+      "sha256": "96b072684e7660984e4045070e4a6eea51544b47de4372a83c57fdfc76ac97f0"
+    },
+    {
+      "archive_path": "data/jamming_daily_h3_res5_adsblol_odbl.parquet",
+      "size_bytes": 199298,
+      "sha256": "ec979338da4598039769b2484ff89f56076f6f5d9b25c5375ee6fe33490e2e72"
+    },
+    {
+      "archive_path": "data/jamming_hourly_h3_res5_adsblol_odbl.parquet",
+      "size_bytes": 636684,
+      "sha256": "b6fb5e12c40b27135eaf22290115f39d6a6793d57021c77cf509f3d138057cfc"
+    },
+    {
+      "archive_path": "data/spoofing_events_adsblol_odbl.csv",
+      "size_bytes": 549853,
+      "sha256": "30f342bc7c5bd14a24d6045c99f654abb277941132028f53f64b230eca9f55e1"
+    },
+    {
+      "archive_path": "data/spoofing_events_adsblol_odbl.parquet",
+      "size_bytes": 105978,
+      "sha256": "cb15f97fd6df09c55d91b9b31f63d92b79240cfe0e03735898e6cf3bc3e2f03d"
+    },
+    {
+      "archive_path": "docs/CITATION.cff",
+      "size_bytes": 580,
+      "sha256": "5b76cf72e6737e02bca673f60d9a72d6881e60e92d560b182d5de42e83ff921a"
+    },
+    {
+      "archive_path": "docs/DATA_CARD.md",
+      "size_bytes": 13242,
+      "sha256": "def66cb45038fb6620ce23b37bda972614252231e704f57e9cab4482fcb20430"
+    },
+    {
+      "archive_path": "docs/FINDINGS.md",
+      "size_bytes": 7822,
+      "sha256": "20e882e2ae99ca899c2fe789cb792e71221e27fddc6ccc8861dddbaa040fa71e"
+    },
+    {
+      "archive_path": "docs/LABEL_PROTOCOL.md",
+      "size_bytes": 9277,
+      "sha256": "e16843a1b215d4d5ce21d7568256e7e6490127de4975fc0a28664de2100705d0"
+    },
+    {
+      "archive_path": "docs/LICENSE",
+      "size_bytes": 1072,
+      "sha256": "84a1441d80c18c2c292a45a3d5bc16ac4589905c3ed3d88523b56eb0d573c3e1"
+    },
+    {
+      "archive_path": "docs/LICENSE-DATA",
+      "size_bytes": 26864,
+      "sha256": "54a2ccedb8dff765faa38cf3fdd46b72d6a0a7190a99819140fa28241a3a68c3"
+    },
+    {
+      "archive_path": "docs/M8_ML_COMPARISON.md",
+      "size_bytes": 13505,
+      "sha256": "04f0f6064e92eb2edc86a8d61fc85168b1e63658b303e36f629480b994a8734c"
+    },
+    {
+      "archive_path": "docs/README.md",
+      "size_bytes": 6600,
+      "sha256": "9d901a544673c2a08285854ef445a63ef75eddd2af53802de1c6e65780eb2f79"
+    },
+    {
+      "archive_path": "gold/labels_round1.csv",
+      "size_bytes": 17519,
+      "sha256": "90239a81b2d7183c5e667e9fec49794cc607b674a7ce1e5e005dce80ae9e2b96"
+    },
+    {
+      "archive_path": "gold/labels_round2.csv",
+      "size_bytes": 3477,
+      "sha256": "fa7c816e1e6d6435956aa2c23b7ee3cabc08897633da406a601ff453e0980e26"
+    },
+    {
+      "archive_path": "gold/sample_manifest.csv",
+      "size_bytes": 46640,
+      "sha256": "1936968cceca812c9046ee016bc1f32f757cd6f37b8dea3978e5f309d549c64c"
+    },
+    {
+      "archive_path": "metrics/m4_qa_summary.json",
+      "size_bytes": 218635,
+      "sha256": "0099b2e1c4a7b771ab0f0ad5112b51b67cbdf10a82c466447a03fe87f2ddc264"
+    },
+    {
+      "archive_path": "metrics/m5_baseline_comparison.json",
+      "size_bytes": 139217,
+      "sha256": "6a27004a7190198882e82178e2adb3c3d548cfa2d6dddb437a0092e74a2f7e73"
+    },
+    {
+      "archive_path": "metrics/m5_sensitivity.json",
+      "size_bytes": 7563,
+      "sha256": "e52c2ebc35f120b3a1d00c639f915f8f2191e596cde3cc1bb12bda0b348c0682"
+    },
+    {
+      "archive_path": "metrics/m6_spoofing_summary.json",
+      "size_bytes": 47946,
+      "sha256": "3809d36c343d17b7010d9dc16505dac189e6ceec77ae312ed808a958b1e437a2"
+    },
+    {
+      "archive_path": "metrics/m7_gold_summary.json",
+      "size_bytes": 6402,
+      "sha256": "0e8418afe1434f0c5d514e00abce2aa4db1291780df55302cabdfeb5dc461b9e"
+    },
+    {
+      "archive_path": "metrics/m7_kappa_summary.json",
+      "size_bytes": 1991,
+      "sha256": "f7698e17ab8de310269d39a32c8d739ec6477e1b0fbb2bb886a07c3b129048ac"
+    },
+    {
+      "archive_path": "metrics/m7_sample_summary.json",
+      "size_bytes": 909,
+      "sha256": "6127ed5b7598bfb6cf3a3c47a121f1088b9118977e0d2c2ab2cccec7fc2a7dc4"
+    },
+    {
+      "archive_path": "metrics/m8_ml_comparison.json",
+      "size_bytes": 72093,
+      "sha256": "30d27f61353dcfb17f549306dd6de2f55d667c2bc5b4aa1df1f07f5efafa28fb"
+    },
+    {
+      "archive_path": "metrics/m9_findings.json",
+      "size_bytes": 91865,
+      "sha256": "b1fda8ab888a372b187873a29673788b503c536bc8e729899d134df0f3391beb"
+    },
+    {
+      "archive_path": "metrics/stage1_revision_checks.json",
+      "size_bytes": 82108,
+      "sha256": "b5a7d692ba74597d0b1a1cf76bd370684af3354eba89ffec52d6c0ff2740f09f"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Data (raw, interim, and mixed-source Parquets never committed to public repo)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*.parquet
+data/release/*.zip
+data/release/*.csv
+data/release/*.parquet
+
+# Secrets / local env (e.g., hash salt, OpenSky credentials)
+.env
+.env.*
+!.env.example
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# LaTeX / Biber / Tectonic build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.nav
+paper/*.out
+paper/*.run.xml
+paper/*.snm
+paper/*.synctex.gz
+paper/*.toc
+paper/*.xdv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

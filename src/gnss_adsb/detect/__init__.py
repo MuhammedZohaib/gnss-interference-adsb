@@ -1,0 +1,1 @@
+"""this study detect package."""

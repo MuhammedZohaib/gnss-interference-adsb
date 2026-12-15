@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "GNSS Interference over Pakistan and Northwest India, 2022-2026: Evidence from ADS-B Data"
+type: software
+authors:
+  - family-names: "Zohaib"
+    given-names: "Muhammed"
+    orcid: "https://orcid.org/0009-0008-7059-5595"
+license: MIT
+repository-code: "https://github.com/MuhammedZohaib/gnss-interference-adsb"
+version: "0.1.0"
+date-released: "2026-12-16"
+keywords:
+  - GNSS jamming
+  - GNSS spoofing
+  - ADS-B
+  - South Asia
+  - aviation safety
+  - open science

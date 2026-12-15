@@ -1,0 +1,261 @@
+{
+  "config_hash": "0f4004a03d75",
+  "manifest_total": 280,
+  "human_labeled_total": 280,
+  "unlabeled_remaining": 0,
+  "blind_mode_count": 280,
+  "blind_mode_pct": 100.0,
+  "decisive_total": 230,
+  "uncertain_total": 50,
+  "binary_any_interference": {
+    "positive": 108,
+    "negative": 122
+  },
+  "binary_spoofing_only": {
+    "positive": 37,
+    "negative": 193
+  },
+  "by_label": {
+    "real-jamming": 71,
+    "real-spoofing": 37,
+    "false-alarm-coverage": 11,
+    "false-alarm-data-error": 13,
+    "uncertain": 50,
+    "clean-normal": 98
+  },
+  "by_stratum": {
+    "d1_kinematic": {
+      "real-jamming": 11,
+      "real-spoofing": 3,
+      "false-alarm-coverage": 4,
+      "false-alarm-data-error": 2,
+      "uncertain": 11,
+      "clean-normal": 9
+    },
+    "d2_convergence": {
+      "real-jamming": 4,
+      "real-spoofing": 0,
+      "false-alarm-coverage": 0,
+      "false-alarm-data-error": 0,
+      "uncertain": 3,
+      "clean-normal": 22
+    },
+    "d3_altitude": {
+      "real-jamming": 6,
+      "real-spoofing": 3,
+      "false-alarm-coverage": 1,
+      "false-alarm-data-error": 3,
+      "uncertain": 5,
+      "clean-normal": 4
+    },
+    "d5_integrity_seq": {
+      "real-jamming": 15,
+      "real-spoofing": 3,
+      "false-alarm-coverage": 0,
+      "false-alarm-data-error": 0,
+      "uncertain": 1,
+      "clean-normal": 7
+    },
+    "multi_detector": {
+      "real-jamming": 16,
+      "real-spoofing": 28,
+      "false-alarm-coverage": 2,
+      "false-alarm-data-error": 2,
+      "uncertain": 7,
+      "clean-normal": 8
+    },
+    "pure_jamming": {
+      "real-jamming": 18,
+      "real-spoofing": 0,
+      "false-alarm-coverage": 1,
+      "false-alarm-data-error": 2,
+      "uncertain": 18,
+      "clean-normal": 1
+    },
+    "unflagged_control": {
+      "real-jamming": 1,
+      "real-spoofing": 0,
+      "false-alarm-coverage": 3,
+      "false-alarm-data-error": 4,
+      "uncertain": 5,
+      "clean-normal": 47
+    }
+  },
+  "by_period": {
+    "baseline_2022_2024": {
+      "real-jamming": 26,
+      "real-spoofing": 7,
+      "false-alarm-coverage": 3,
+      "false-alarm-data-error": 5,
+      "uncertain": 16,
+      "clean-normal": 34
+    },
+    "crisis_2025": {
+      "real-jamming": 20,
+      "real-spoofing": 3,
+      "false-alarm-coverage": 2,
+      "false-alarm-data-error": 3,
+      "uncertain": 11,
+      "clean-normal": 20
+    },
+    "post_crisis_2025_2026": {
+      "real-jamming": 16,
+      "real-spoofing": 14,
+      "false-alarm-coverage": 3,
+      "false-alarm-data-error": 3,
+      "uncertain": 9,
+      "clean-normal": 26
+    },
+    "pre_crisis_2025": {
+      "real-jamming": 9,
+      "real-spoofing": 13,
+      "false-alarm-coverage": 3,
+      "false-alarm-data-error": 2,
+      "uncertain": 14,
+      "clean-normal": 18
+    }
+  },
+  "by_region": {
+    "delhi_hub": {
+      "real-jamming": 12,
+      "real-spoofing": 11,
+      "false-alarm-coverage": 6,
+      "false-alarm-data-error": 3,
+      "uncertain": 12,
+      "clean-normal": 39
+    },
+    "karachi_sindh": {
+      "real-jamming": 22,
+      "real-spoofing": 4,
+      "false-alarm-coverage": 2,
+      "false-alarm-data-error": 5,
+      "uncertain": 13,
+      "clean-normal": 10
+    },
+    "other_corridor": {
+      "real-jamming": 15,
+      "real-spoofing": 8,
+      "false-alarm-coverage": 0,
+      "false-alarm-data-error": 5,
+      "uncertain": 19,
+      "clean-normal": 32
+    },
+    "punjab_border": {
+      "real-jamming": 22,
+      "real-spoofing": 14,
+      "false-alarm-coverage": 3,
+      "false-alarm-data-error": 0,
+      "uncertain": 6,
+      "clean-normal": 17
+    }
+  },
+  "by_source": {
+    "adsblol_trace": {
+      "real-jamming": 7,
+      "real-spoofing": 3,
+      "false-alarm-coverage": 5,
+      "false-alarm-data-error": 4,
+      "uncertain": 21,
+      "clean-normal": 27
+    },
+    "adsbx_readsb_hist": {
+      "real-jamming": 64,
+      "real-spoofing": 34,
+      "false-alarm-coverage": 6,
+      "false-alarm-data-error": 9,
+      "uncertain": 29,
+      "clean-normal": 71
+    }
+  },
+  "intra_rater_kappa": {
+    "n_shared": 56,
+    "raw_agreement_rate": 0.7143,
+    "kappa_multiclass": 0.608,
+    "kappa_binary_interference": 0.7789,
+    "meets_threshold_0_6": true,
+    "n_disagreements": 16,
+    "disagreements": [
+      {
+        "sample_id": "gs_012",
+        "round1": "false-alarm-coverage",
+        "round2": "clean-normal"
+      },
+      {
+        "sample_id": "gs_032",
+        "round1": "real-spoofing",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_035",
+        "round1": "uncertain",
+        "round2": "real-jamming"
+      },
+      {
+        "sample_id": "gs_053",
+        "round1": "false-alarm-data-error",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_068",
+        "round1": "real-jamming",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_088",
+        "round1": "real-spoofing",
+        "round2": "real-jamming"
+      },
+      {
+        "sample_id": "gs_124",
+        "round1": "false-alarm-data-error",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_133",
+        "round1": "uncertain",
+        "round2": "real-jamming"
+      },
+      {
+        "sample_id": "gs_157",
+        "round1": "real-jamming",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_181",
+        "round1": "real-jamming",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_187",
+        "round1": "uncertain",
+        "round2": "clean-normal"
+      },
+      {
+        "sample_id": "gs_188",
+        "round1": "uncertain",
+        "round2": "clean-normal"
+      },
+      {
+        "sample_id": "gs_241",
+        "round1": "false-alarm-data-error",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_250",
+        "round1": "clean-normal",
+        "round2": "uncertain"
+      },
+      {
+        "sample_id": "gs_271",
+        "round1": "false-alarm-data-error",
+        "round2": "clean-normal"
+      },
+      {
+        "sample_id": "gs_277",
+        "round1": "false-alarm-data-error",
+        "round2": "uncertain"
+      }
+    ],
+    "status": "computed"
+  }
+}

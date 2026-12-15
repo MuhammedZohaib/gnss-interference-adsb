@@ -1,0 +1,3255 @@
+{
+  "generated_utc": "2026-12-15T21:02:11.306168+00:00",
+  "elapsed_sec": 100.83,
+  "check1_constant_footprint_trend": {
+    "primary_rule": "ge_9_of_12_every_year",
+    "constant_footprint_rules": {
+      "ge_9_of_12_every_year": {
+        "rule_description": "H3-5 cells with >=10 civil adsb_icao aircraft/day in >= 9 of 12 sampled months in every year 2022-2026",
+        "n_cells": 649,
+        "corridor_counts": {
+          "other_corridor": 324,
+          "delhi_hub": 259,
+          "punjab_border": 66
+        },
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 621.2,
+            "total_passes": 407921,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3405,
+              "weighted_ci95": [
+                0.2497,
+                0.4309
+              ],
+              "unweighted_month_mean": 0.3363
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 0.8171,
+              "weighted_ci95": [
+                0.6172,
+                0.999
+              ],
+              "unweighted_month_mean": 0.8015
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.1889,
+              "weighted_ci95": [
+                1.9614,
+                2.4419
+              ],
+              "unweighted_month_mean": 2.1795
+            }
+          },
+          "2023": {
+            "mean_active_cells": 613.1,
+            "total_passes": 433868,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3344,
+              "weighted_ci95": [
+                0.247,
+                0.4218
+              ],
+              "unweighted_month_mean": 0.342
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.3744,
+              "weighted_ci95": [
+                0.9811,
+                1.7978
+              ],
+              "unweighted_month_mean": 1.436
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.8811,
+              "weighted_ci95": [
+                2.5761,
+                3.1921
+              ],
+              "unweighted_month_mean": 2.9011
+            }
+          },
+          "2024": {
+            "mean_active_cells": 639.3,
+            "total_passes": 496693,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.9849,
+              "weighted_ci95": [
+                0.7583,
+                1.1981
+              ],
+              "unweighted_month_mean": 0.9899
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5162,
+              "weighted_ci95": [
+                1.2511,
+                1.7532
+              ],
+              "unweighted_month_mean": 1.5215
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 3.1756,
+              "weighted_ci95": [
+                2.9606,
+                3.4073
+              ],
+              "unweighted_month_mean": 3.1817
+            }
+          },
+          "2025": {
+            "mean_active_cells": 626.8,
+            "total_passes": 482758,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5119,
+              "weighted_ci95": [
+                1.2145,
+                1.8276
+              ],
+              "unweighted_month_mean": 1.5292
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 2.5373,
+              "weighted_ci95": [
+                2.0755,
+                3.0471
+              ],
+              "unweighted_month_mean": 2.5929
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.8182,
+              "weighted_ci95": [
+                2.3686,
+                3.2764
+              ],
+              "unweighted_month_mean": 2.8413
+            }
+          },
+          "2026": {
+            "mean_active_cells": 640.1,
+            "total_passes": 518466,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.549,
+              "weighted_ci95": [
+                1.4212,
+                1.6767
+              ],
+              "unweighted_month_mean": 1.5485
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.8171,
+              "weighted_ci95": [
+                1.655,
+                1.9744
+              ],
+              "unweighted_month_mean": 1.8136
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.1915,
+              "weighted_ci95": [
+                1.9311,
+                2.423
+              ],
+              "unweighted_month_mean": 2.1816
+            }
+          }
+        },
+        "ratio_2026_over_2022": {
+          "dual_low": 4.55,
+          "nic_lt5": 2.22,
+          "nacp_lt8": 1.0
+        }
+      },
+      "ge_10_of_12_every_year": {
+        "rule_description": "H3-5 cells with >=10 civil adsb_icao aircraft/day in >= 10 of 12 sampled months in every year 2022-2026",
+        "n_cells": 531,
+        "corridor_counts": {
+          "other_corridor": 235,
+          "delhi_hub": 243,
+          "punjab_border": 53
+        },
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 519.5,
+            "total_passes": 365766,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3614,
+              "weighted_ci95": [
+                0.2622,
+                0.4589
+              ],
+              "unweighted_month_mean": 0.3597
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 0.7212,
+              "weighted_ci95": [
+                0.5448,
+                0.8861
+              ],
+              "unweighted_month_mean": 0.7101
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.2372,
+              "weighted_ci95": [
+                2.0133,
+                2.4805
+              ],
+              "unweighted_month_mean": 2.2317
+            }
+          },
+          "2023": {
+            "mean_active_cells": 516.8,
+            "total_passes": 383957,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3454,
+              "weighted_ci95": [
+                0.257,
+                0.4335
+              ],
+              "unweighted_month_mean": 0.3517
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.4468,
+              "weighted_ci95": [
+                1.0288,
+                1.8996
+              ],
+              "unweighted_month_mean": 1.5053
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.9326,
+              "weighted_ci95": [
+                2.5991,
+                3.2621
+              ],
+              "unweighted_month_mean": 2.9574
+            }
+          },
+          "2024": {
+            "mean_active_cells": 525.2,
+            "total_passes": 430246,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.0029,
+              "weighted_ci95": [
+                0.7742,
+                1.2221
+              ],
+              "unweighted_month_mean": 1.0084
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5431,
+              "weighted_ci95": [
+                1.2794,
+                1.7833
+              ],
+              "unweighted_month_mean": 1.5484
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 3.2391,
+              "weighted_ci95": [
+                3.0015,
+                3.4811
+              ],
+              "unweighted_month_mean": 3.2447
+            }
+          },
+          "2025": {
+            "mean_active_cells": 518.3,
+            "total_passes": 417612,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5292,
+              "weighted_ci95": [
+                1.2324,
+                1.8328
+              ],
+              "unweighted_month_mean": 1.5393
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 2.5701,
+              "weighted_ci95": [
+                2.142,
+                3.0257
+              ],
+              "unweighted_month_mean": 2.6076
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.8558,
+              "weighted_ci95": [
+                2.4222,
+                3.2897
+              ],
+              "unweighted_month_mean": 2.868
+            }
+          },
+          "2026": {
+            "mean_active_cells": 527.3,
+            "total_passes": 446541,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5468,
+              "weighted_ci95": [
+                1.4008,
+                1.6899
+              ],
+              "unweighted_month_mean": 1.5451
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.7904,
+              "weighted_ci95": [
+                1.6243,
+                1.951
+              ],
+              "unweighted_month_mean": 1.7854
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.1955,
+              "weighted_ci95": [
+                1.9301,
+                2.44
+              ],
+              "unweighted_month_mean": 2.1874
+            }
+          }
+        },
+        "ratio_2026_over_2022": {
+          "dual_low": 4.28,
+          "nic_lt5": 2.48,
+          "nacp_lt8": 0.98
+        }
+      },
+      "ge_12_of_12_every_year": {
+        "rule_description": "H3-5 cells with >=10 civil adsb_icao aircraft/day in >= 12 of 12 sampled months in every year 2022-2026",
+        "n_cells": 298,
+        "corridor_counts": {
+          "other_corridor": 84,
+          "delhi_hub": 188,
+          "punjab_border": 26
+        },
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 298.0,
+            "total_passes": 247698,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.4106,
+              "weighted_ci95": [
+                0.2966,
+                0.5249
+              ],
+              "unweighted_month_mean": 0.4114
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 0.6871,
+              "weighted_ci95": [
+                0.5094,
+                0.8568
+              ],
+              "unweighted_month_mean": 0.6792
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.2685,
+              "weighted_ci95": [
+                2.0417,
+                2.5195
+              ],
+              "unweighted_month_mean": 2.2691
+            }
+          },
+          "2023": {
+            "mean_active_cells": 298.0,
+            "total_passes": 263740,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3826,
+              "weighted_ci95": [
+                0.2797,
+                0.4839
+              ],
+              "unweighted_month_mean": 0.3887
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.1917,
+              "weighted_ci95": [
+                0.8179,
+                1.6566
+              ],
+              "unweighted_month_mean": 1.2264
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 3.0443,
+              "weighted_ci95": [
+                2.6504,
+                3.4137
+              ],
+              "unweighted_month_mean": 3.0684
+            }
+          },
+          "2024": {
+            "mean_active_cells": 298.0,
+            "total_passes": 289617,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.0307,
+              "weighted_ci95": [
+                0.8085,
+                1.2511
+              ],
+              "unweighted_month_mean": 1.0363
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.4371,
+              "weighted_ci95": [
+                1.1807,
+                1.676
+              ],
+              "unweighted_month_mean": 1.4426
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 3.4269,
+              "weighted_ci95": [
+                3.1751,
+                3.6819
+              ],
+              "unweighted_month_mean": 3.4335
+            }
+          },
+          "2025": {
+            "mean_active_cells": 298.0,
+            "total_passes": 285256,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5337,
+              "weighted_ci95": [
+                1.18,
+                1.8957
+              ],
+              "unweighted_month_mean": 1.5436
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 2.1763,
+              "weighted_ci95": [
+                1.8039,
+                2.5692
+              ],
+              "unweighted_month_mean": 2.1899
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.9423,
+              "weighted_ci95": [
+                2.4823,
+                3.3848
+              ],
+              "unweighted_month_mean": 2.9464
+            }
+          },
+          "2026": {
+            "mean_active_cells": 298.0,
+            "total_passes": 292582,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.5298,
+              "weighted_ci95": [
+                1.3275,
+                1.7253
+              ],
+              "unweighted_month_mean": 1.5215
+            },
+            "nic_lt5_pct": {
+              "n_months": 12,
+              "weighted_val": 1.7291,
+              "weighted_ci95": [
+                1.511,
+                1.9375
+              ],
+              "unweighted_month_mean": 1.7196
+            },
+            "nacp_lt8_pct": {
+              "n_months": 12,
+              "weighted_val": 2.2503,
+              "weighted_ci95": [
+                1.9204,
+                2.5591
+              ],
+              "unweighted_month_mean": 2.2364
+            }
+          }
+        },
+        "ratio_2026_over_2022": {
+          "dual_low": 3.73,
+          "nic_lt5": 2.52,
+          "nacp_lt8": 0.99
+        }
+      }
+    },
+    "raw_all_cells_by_year": {
+      "2022": {
+        "mean_active_cells": 1273.1,
+        "dual_low_pct": {
+          "n_months": 12,
+          "weighted_val": 0.2946,
+          "weighted_ci95": [
+            0.2296,
+            0.3601
+          ],
+          "unweighted_month_mean": 0.2825
+        },
+        "nic_lt5_pct": {
+          "n_months": 12,
+          "weighted_val": 1.016,
+          "weighted_ci95": [
+            0.7695,
+            1.2392
+          ],
+          "unweighted_month_mean": 0.9642
+        },
+        "nacp_lt8_pct": {
+          "n_months": 12,
+          "weighted_val": 1.7793,
+          "weighted_ci95": [
+            1.5616,
+            2.0262
+          ],
+          "unweighted_month_mean": 1.8032
+        }
+      },
+      "2023": {
+        "mean_active_cells": 1092.5,
+        "dual_low_pct": {
+          "n_months": 12,
+          "weighted_val": 0.3679,
+          "weighted_ci95": [
+            0.2867,
+            0.4425
+          ],
+          "unweighted_month_mean": 0.3753
+        },
+        "nic_lt5_pct": {
+          "n_months": 12,
+          "weighted_val": 1.5971,
+          "weighted_ci95": [
+            1.2462,
+            1.9945
+          ],
+          "unweighted_month_mean": 1.6571
+        },
+        "nacp_lt8_pct": {
+          "n_months": 12,
+          "weighted_val": 2.7327,
+          "weighted_ci95": [
+            2.4698,
+            2.9922
+          ],
+          "unweighted_month_mean": 2.7471
+        }
+      },
+      "2024": {
+        "mean_active_cells": 1425.5,
+        "dual_low_pct": {
+          "n_months": 12,
+          "weighted_val": 1.2715,
+          "weighted_ci95": [
+            0.9335,
+            1.6257
+          ],
+          "unweighted_month_mean": 1.2892
+        },
+        "nic_lt5_pct": {
+          "n_months": 12,
+          "weighted_val": 2.2493,
+          "weighted_ci95": [
+            1.9236,
+            2.5921
+          ],
+          "unweighted_month_mean": 2.2646
+        },
+        "nacp_lt8_pct": {
+          "n_months": 12,
+          "weighted_val": 3.2168,
+          "weighted_ci95": [
+            2.9648,
+            3.4693
+          ],
+          "unweighted_month_mean": 3.2322
+        }
+      },
+      "2025": {
+        "mean_active_cells": 1792.7,
+        "dual_low_pct": {
+          "n_months": 12,
+          "weighted_val": 1.6018,
+          "weighted_ci95": [
+            1.3095,
+            1.872
+          ],
+          "unweighted_month_mean": 1.6309
+        },
+        "nic_lt5_pct": {
+          "n_months": 12,
+          "weighted_val": 2.7746,
+          "weighted_ci95": [
+            2.443,
+            3.1358
+          ],
+          "unweighted_month_mean": 2.8527
+        },
+        "nacp_lt8_pct": {
+          "n_months": 12,
+          "weighted_val": 2.6508,
+          "weighted_ci95": [
+            2.2782,
+            3.0707
+          ],
+          "unweighted_month_mean": 2.7278
+        }
+      },
+      "2026": {
+        "mean_active_cells": 2097.3,
+        "dual_low_pct": {
+          "n_months": 12,
+          "weighted_val": 2.4879,
+          "weighted_ci95": [
+            2.1641,
+            2.8164
+          ],
+          "unweighted_month_mean": 2.4497
+        },
+        "nic_lt5_pct": {
+          "n_months": 12,
+          "weighted_val": 2.9384,
+          "weighted_ci95": [
+            2.5698,
+            3.3132
+          ],
+          "unweighted_month_mean": 2.8871
+        },
+        "nacp_lt8_pct": {
+          "n_months": 12,
+          "weighted_val": 3.2356,
+          "weighted_ci95": [
+            2.8925,
+            3.5765
+          ],
+          "unweighted_month_mean": 3.1981
+        }
+      }
+    },
+    "raw_ratio_2026_over_2022_dual_low": 8.45,
+    "primary_monthly_series": [
+      {
+        "date": "2022-01-01",
+        "year": "2022",
+        "active_cells": 627,
+        "passes": 34186,
+        "dual_pct": 0.275,
+        "nic_pct": 0.275,
+        "nacp_pct": 2.814
+      },
+      {
+        "date": "2022-02-01",
+        "year": "2022",
+        "active_cells": 580,
+        "passes": 24025,
+        "dual_pct": 0.2789,
+        "nic_pct": 0.2789,
+        "nacp_pct": 1.719
+      },
+      {
+        "date": "2022-03-01",
+        "year": "2022",
+        "active_cells": 621,
+        "passes": 31377,
+        "dual_pct": 0.4844,
+        "nic_pct": 1.0454,
+        "nacp_pct": 3.2157
+      },
+      {
+        "date": "2022-04-01",
+        "year": "2022",
+        "active_cells": 634,
+        "passes": 37278,
+        "dual_pct": 0.3621,
+        "nic_pct": 1.1159,
+        "nacp_pct": 2.3553
+      },
+      {
+        "date": "2022-05-01",
+        "year": "2022",
+        "active_cells": 624,
+        "passes": 33713,
+        "dual_pct": 0.2937,
+        "nic_pct": 1.317,
+        "nacp_pct": 1.8598
+      },
+      {
+        "date": "2022-06-01",
+        "year": "2022",
+        "active_cells": 644,
+        "passes": 36788,
+        "dual_pct": 0.367,
+        "nic_pct": 0.8481,
+        "nacp_pct": 1.9843
+      },
+      {
+        "date": "2022-07-01",
+        "year": "2022",
+        "active_cells": 644,
+        "passes": 34017,
+        "dual_pct": 0.5762,
+        "nic_pct": 1.1347,
+        "nacp_pct": 1.9167
+      },
+      {
+        "date": "2022-08-01",
+        "year": "2022",
+        "active_cells": 636,
+        "passes": 33455,
+        "dual_pct": 0.4783,
+        "nic_pct": 1.1478,
+        "nacp_pct": 2.1402
+      },
+      {
+        "date": "2022-09-01",
+        "year": "2022",
+        "active_cells": 632,
+        "passes": 34196,
+        "dual_pct": 0.269,
+        "nic_pct": 0.6609,
+        "nacp_pct": 1.5996
+      },
+      {
+        "date": "2022-10-01",
+        "year": "2022",
+        "active_cells": 531,
+        "passes": 30768,
+        "dual_pct": 0.0098,
+        "nic_pct": 0.3803,
+        "nacp_pct": 1.9338
+      },
+      {
+        "date": "2022-11-01",
+        "year": "2022",
+        "active_cells": 636,
+        "passes": 37726,
+        "dual_pct": 0.1113,
+        "nic_pct": 0.4533,
+        "nacp_pct": 2.4201
+      },
+      {
+        "date": "2022-12-01",
+        "year": "2022",
+        "active_cells": 646,
+        "passes": 40392,
+        "dual_pct": 0.5298,
+        "nic_pct": 0.9606,
+        "nacp_pct": 2.196
+      },
+      {
+        "date": "2023-01-01",
+        "year": "2023",
+        "active_cells": 643,
+        "passes": 39832,
+        "dual_pct": 0.2209,
+        "nic_pct": 0.4544,
+        "nacp_pct": 2.2118
+      },
+      {
+        "date": "2023-02-01",
+        "year": "2023",
+        "active_cells": 643,
+        "passes": 40267,
+        "dual_pct": 0.0671,
+        "nic_pct": 0.4073,
+        "nacp_pct": 2.7417
+      },
+      {
+        "date": "2023-03-01",
+        "year": "2023",
+        "active_cells": 643,
+        "passes": 40571,
+        "dual_pct": 0.1479,
+        "nic_pct": 0.9218,
+        "nacp_pct": 2.1395
+      },
+      {
+        "date": "2023-04-01",
+        "year": "2023",
+        "active_cells": 525,
+        "passes": 30632,
+        "dual_pct": 0.1567,
+        "nic_pct": 0.8161,
+        "nacp_pct": 2.0795
+      },
+      {
+        "date": "2023-05-01",
+        "year": "2023",
+        "active_cells": 649,
+        "passes": 37766,
+        "dual_pct": 0.4607,
+        "nic_pct": 0.7758,
+        "nacp_pct": 3.5164
+      },
+      {
+        "date": "2023-06-01",
+        "year": "2023",
+        "active_cells": 571,
+        "passes": 30731,
+        "dual_pct": 0.3677,
+        "nic_pct": 2.5219,
+        "nacp_pct": 3.6348
+      },
+      {
+        "date": "2023-07-01",
+        "year": "2023",
+        "active_cells": 572,
+        "passes": 29463,
+        "dual_pct": 0.5498,
+        "nic_pct": 1.8124,
+        "nacp_pct": 3.6249
+      },
+      {
+        "date": "2023-08-01",
+        "year": "2023",
+        "active_cells": 556,
+        "passes": 29396,
+        "dual_pct": 0.5205,
+        "nic_pct": 2.8133,
+        "nacp_pct": 2.6806
+      },
+      {
+        "date": "2023-09-01",
+        "year": "2023",
+        "active_cells": 640,
+        "passes": 37661,
+        "dual_pct": 0.4036,
+        "nic_pct": 2.1694,
+        "nacp_pct": 3.0111
+      },
+      {
+        "date": "2023-10-01",
+        "year": "2023",
+        "active_cells": 636,
+        "passes": 36576,
+        "dual_pct": 0.3609,
+        "nic_pct": 1.9494,
+        "nacp_pct": 3.341
+      },
+      {
+        "date": "2023-11-01",
+        "year": "2023",
+        "active_cells": 630,
+        "passes": 39143,
+        "dual_pct": 0.4854,
+        "nic_pct": 1.7985,
+        "nacp_pct": 3.2215
+      },
+      {
+        "date": "2023-12-01",
+        "year": "2023",
+        "active_cells": 649,
+        "passes": 41830,
+        "dual_pct": 0.3634,
+        "nic_pct": 0.7913,
+        "nacp_pct": 2.6106
+      },
+      {
+        "date": "2024-01-01",
+        "year": "2024",
+        "active_cells": 642,
+        "passes": 40903,
+        "dual_pct": 0.6968,
+        "nic_pct": 1.1271,
+        "nacp_pct": 3.7772
+      },
+      {
+        "date": "2024-02-01",
+        "year": "2024",
+        "active_cells": 643,
+        "passes": 42764,
+        "dual_pct": 0.3274,
+        "nic_pct": 0.6548,
+        "nacp_pct": 3.0049
+      },
+      {
+        "date": "2024-03-01",
+        "year": "2024",
+        "active_cells": 647,
+        "passes": 42764,
+        "dual_pct": 0.3601,
+        "nic_pct": 0.8184,
+        "nacp_pct": 2.7944
+      },
+      {
+        "date": "2024-04-01",
+        "year": "2024",
+        "active_cells": 614,
+        "passes": 41095,
+        "dual_pct": 0.6935,
+        "nic_pct": 1.3092,
+        "nacp_pct": 3.5308
+      },
+      {
+        "date": "2024-05-01",
+        "year": "2024",
+        "active_cells": 636,
+        "passes": 42916,
+        "dual_pct": 0.9717,
+        "nic_pct": 1.5565,
+        "nacp_pct": 3.3997
+      },
+      {
+        "date": "2024-06-01",
+        "year": "2024",
+        "active_cells": 647,
+        "passes": 41211,
+        "dual_pct": 1.2667,
+        "nic_pct": 1.7228,
+        "nacp_pct": 3.3899
+      },
+      {
+        "date": "2024-07-01",
+        "year": "2024",
+        "active_cells": 647,
+        "passes": 41146,
+        "dual_pct": 1.3634,
+        "nic_pct": 1.7693,
+        "nacp_pct": 3.0866
+      },
+      {
+        "date": "2024-08-01",
+        "year": "2024",
+        "active_cells": 649,
+        "passes": 38757,
+        "dual_pct": 1.4862,
+        "nic_pct": 2.0461,
+        "nacp_pct": 3.9193
+      },
+      {
+        "date": "2024-09-01",
+        "year": "2024",
+        "active_cells": 637,
+        "passes": 39851,
+        "dual_pct": 0.8482,
+        "nic_pct": 1.4353,
+        "nacp_pct": 2.7352
+      },
+      {
+        "date": "2024-10-01",
+        "year": "2024",
+        "active_cells": 639,
+        "passes": 43195,
+        "dual_pct": 1.1969,
+        "nic_pct": 1.903,
+        "nacp_pct": 2.5234
+      },
+      {
+        "date": "2024-11-01",
+        "year": "2024",
+        "active_cells": 641,
+        "passes": 39592,
+        "dual_pct": 1.2755,
+        "nic_pct": 1.8918,
+        "nacp_pct": 2.9577
+      },
+      {
+        "date": "2024-12-01",
+        "year": "2024",
+        "active_cells": 630,
+        "passes": 42499,
+        "dual_pct": 1.393,
+        "nic_pct": 2.0236,
+        "nacp_pct": 3.0612
+      },
+      {
+        "date": "2025-01-01",
+        "year": "2025",
+        "active_cells": 572,
+        "passes": 34680,
+        "dual_pct": 2.0098,
+        "nic_pct": 4.3108,
+        "nacp_pct": 3.5236
+      },
+      {
+        "date": "2025-02-01",
+        "year": "2025",
+        "active_cells": 646,
+        "passes": 42761,
+        "dual_pct": 1.3213,
+        "nic_pct": 1.9013,
+        "nacp_pct": 3.0869
+      },
+      {
+        "date": "2025-03-01",
+        "year": "2025",
+        "active_cells": 648,
+        "passes": 41390,
+        "dual_pct": 2.2107,
+        "nic_pct": 2.6069,
+        "nacp_pct": 3.5588
+      },
+      {
+        "date": "2025-04-01",
+        "year": "2025",
+        "active_cells": 600,
+        "passes": 39321,
+        "dual_pct": 1.297,
+        "nic_pct": 2.4618,
+        "nacp_pct": 3.4867
+      },
+      {
+        "date": "2025-05-01",
+        "year": "2025",
+        "active_cells": 597,
+        "passes": 38382,
+        "dual_pct": 0.68,
+        "nic_pct": 2.3839,
+        "nacp_pct": 1.6883
+      },
+      {
+        "date": "2025-06-01",
+        "year": "2025",
+        "active_cells": 647,
+        "passes": 43107,
+        "dual_pct": 1.7816,
+        "nic_pct": 2.2641,
+        "nacp_pct": 3.5609
+      },
+      {
+        "date": "2025-07-01",
+        "year": "2025",
+        "active_cells": 647,
+        "passes": 37718,
+        "dual_pct": 2.0043,
+        "nic_pct": 2.7228,
+        "nacp_pct": 3.208
+      },
+      {
+        "date": "2025-08-01",
+        "year": "2025",
+        "active_cells": 635,
+        "passes": 36182,
+        "dual_pct": 1.3349,
+        "nic_pct": 2.8274,
+        "nacp_pct": 2.3437
+      },
+      {
+        "date": "2025-09-01",
+        "year": "2025",
+        "active_cells": 646,
+        "passes": 36370,
+        "dual_pct": 1.5425,
+        "nic_pct": 2.3866,
+        "nacp_pct": 2.6148
+      },
+      {
+        "date": "2025-10-01",
+        "year": "2025",
+        "active_cells": 642,
+        "passes": 44329,
+        "dual_pct": 0.8099,
+        "nic_pct": 1.7257,
+        "nacp_pct": 1.7212
+      },
+      {
+        "date": "2025-11-01",
+        "year": "2025",
+        "active_cells": 596,
+        "passes": 40049,
+        "dual_pct": 2.4195,
+        "nic_pct": 4.2398,
+        "nacp_pct": 3.638
+      },
+      {
+        "date": "2025-12-01",
+        "year": "2025",
+        "active_cells": 645,
+        "passes": 48469,
+        "dual_pct": 0.9387,
+        "nic_pct": 1.2833,
+        "nacp_pct": 1.665
+      },
+      {
+        "date": "2026-01-01",
+        "year": "2026",
+        "active_cells": 644,
+        "passes": 46317,
+        "dual_pct": 1.7315,
+        "nic_pct": 1.9734,
+        "nacp_pct": 2.919
+      },
+      {
+        "date": "2026-02-01",
+        "year": "2026",
+        "active_cells": 644,
+        "passes": 46991,
+        "dual_pct": 1.3513,
+        "nic_pct": 1.5982,
+        "nacp_pct": 2.5218
+      },
+      {
+        "date": "2026-03-01",
+        "year": "2026",
+        "active_cells": 629,
+        "passes": 41945,
+        "dual_pct": 1.6736,
+        "nic_pct": 1.9168,
+        "nacp_pct": 2.2434
+      },
+      {
+        "date": "2026-04-01",
+        "year": "2026",
+        "active_cells": 638,
+        "passes": 43199,
+        "dual_pct": 1.676,
+        "nic_pct": 1.9352,
+        "nacp_pct": 2.5186
+      },
+      {
+        "date": "2026-05-01",
+        "year": "2026",
+        "active_cells": 645,
+        "passes": 45762,
+        "dual_pct": 1.51,
+        "nic_pct": 1.7831,
+        "nacp_pct": 2.548
+      },
+      {
+        "date": "2026-06-01",
+        "year": "2026",
+        "active_cells": 646,
+        "passes": 39726,
+        "dual_pct": 1.4097,
+        "nic_pct": 1.6261,
+        "nacp_pct": 2.1044
+      },
+      {
+        "date": "2026-07-01",
+        "year": "2026",
+        "active_cells": 647,
+        "passes": 39608,
+        "dual_pct": 1.477,
+        "nic_pct": 1.5704,
+        "nacp_pct": 1.9592
+      },
+      {
+        "date": "2026-08-01",
+        "year": "2026",
+        "active_cells": 647,
+        "passes": 40553,
+        "dual_pct": 1.8026,
+        "nic_pct": 1.9999,
+        "nacp_pct": 2.3007
+      },
+      {
+        "date": "2026-09-01",
+        "year": "2026",
+        "active_cells": 633,
+        "passes": 41812,
+        "dual_pct": 1.2341,
+        "nic_pct": 1.4183,
+        "nacp_pct": 1.4996
+      },
+      {
+        "date": "2026-10-01",
+        "year": "2026",
+        "active_cells": 640,
+        "passes": 43975,
+        "dual_pct": 1.0938,
+        "nic_pct": 1.4554,
+        "nacp_pct": 1.3826
+      },
+      {
+        "date": "2026-11-01",
+        "year": "2026",
+        "active_cells": 635,
+        "passes": 42798,
+        "dual_pct": 1.8272,
+        "nic_pct": 2.208,
+        "nacp_pct": 2.1566
+      },
+      {
+        "date": "2026-12-01",
+        "year": "2026",
+        "active_cells": 633,
+        "passes": 45780,
+        "dual_pct": 1.7955,
+        "nic_pct": 2.2783,
+        "nacp_pct": 2.0249
+      }
+    ]
+  },
+  "check2_events_per_1k_fh": {
+    "by_year": {
+      "2022": {
+        "total_multi_events_all": 135,
+        "total_fh_all": 19312.9,
+        "events_per_1k_fh_all": {
+          "n_months": 12,
+          "weighted_val": 6.9902,
+          "weighted_ci95": [
+            2.772,
+            12.0327
+          ],
+          "unweighted_month_mean": 6.3436
+        },
+        "total_multi_events_const": 49,
+        "total_fh_const": 12022.7,
+        "events_per_1k_fh_const": {
+          "n_months": 12,
+          "weighted_val": 4.0756,
+          "weighted_ci95": [
+            1.5012,
+            8.0747
+          ],
+          "unweighted_month_mean": 3.8945
+        }
+      },
+      "2023": {
+        "total_multi_events_all": 148,
+        "total_fh_all": 18306.7,
+        "events_per_1k_fh_all": {
+          "n_months": 12,
+          "weighted_val": 8.0845,
+          "weighted_ci95": [
+            5.4745,
+            10.8402
+          ],
+          "unweighted_month_mean": 8.0
+        },
+        "total_multi_events_const": 70,
+        "total_fh_const": 12913.8,
+        "events_per_1k_fh_const": {
+          "n_months": 12,
+          "weighted_val": 5.4205,
+          "weighted_ci95": [
+            3.2342,
+            7.6667
+          ],
+          "unweighted_month_mean": 5.4305
+        }
+      },
+      "2024": {
+        "total_multi_events_all": 794,
+        "total_fh_all": 23073.4,
+        "events_per_1k_fh_all": {
+          "n_months": 12,
+          "weighted_val": 34.4119,
+          "weighted_ci95": [
+            24.1025,
+            44.7941
+          ],
+          "unweighted_month_mean": 34.6144
+        },
+        "total_multi_events_const": 287,
+        "total_fh_const": 14657.9,
+        "events_per_1k_fh_const": {
+          "n_months": 12,
+          "weighted_val": 19.5798,
+          "weighted_ci95": [
+            15.221,
+            24.1506
+          ],
+          "unweighted_month_mean": 19.5882
+        }
+      },
+      "2025": {
+        "total_multi_events_all": 1175,
+        "total_fh_all": 28929.5,
+        "events_per_1k_fh_all": {
+          "n_months": 12,
+          "weighted_val": 40.6159,
+          "weighted_ci95": [
+            28.6953,
+            55.0704
+          ],
+          "unweighted_month_mean": 40.76
+        },
+        "total_multi_events_const": 339,
+        "total_fh_const": 14681.6,
+        "events_per_1k_fh_const": {
+          "n_months": 12,
+          "weighted_val": 23.0901,
+          "weighted_ci95": [
+            16.7744,
+            29.7407
+          ],
+          "unweighted_month_mean": 23.411
+        }
+      },
+      "2026": {
+        "total_multi_events_all": 1271,
+        "total_fh_all": 33888.1,
+        "events_per_1k_fh_all": {
+          "n_months": 12,
+          "weighted_val": 37.5058,
+          "weighted_ci95": [
+            30.8223,
+            43.5077
+          ],
+          "unweighted_month_mean": 36.7672
+        },
+        "total_multi_events_const": 320,
+        "total_fh_const": 15632.4,
+        "events_per_1k_fh_const": {
+          "n_months": 12,
+          "weighted_val": 20.4703,
+          "weighted_ci95": [
+            15.935,
+            24.356
+          ],
+          "unweighted_month_mean": 20.0637
+        }
+      }
+    },
+    "ratio_2026_over_2022_per_1k_fh_all": 5.37,
+    "ratio_2026_over_2022_per_1k_fh_const": 5.02
+  },
+  "check3_step_change_mid2024": {
+    "const_footprint_dual_pct": {
+      "pettitt": {
+        "split_start_index": 28,
+        "pettitt_K": 892.0,
+        "p_approx": 7.2394e-10,
+        "change_date": "2024-05-01"
+      },
+      "linear_model": {
+        "r2": 0.6591,
+        "rss": 8.1142,
+        "aic": -116.04,
+        "bic": -111.85,
+        "beta": [
+          0.07815,
+          0.02953
+        ]
+      },
+      "best_step_date": "2024-05-01",
+      "best_step_model": {
+        "r2": 0.7529,
+        "rss": 5.8806,
+        "aic": -135.36,
+        "bic": -131.17,
+        "beta": [
+          0.36492,
+          1.09552
+        ]
+      },
+      "best_its_model": {
+        "r2": 0.7687,
+        "rss": 5.5062,
+        "aic": -135.31,
+        "bic": -126.93,
+        "beta": [
+          0.27311,
+          0.0068,
+          0.83714,
+          0.00351
+        ]
+      },
+      "may2024_step_model": {
+        "r2": 0.7529,
+        "rss": 5.8806,
+        "aic": -135.36,
+        "bic": -131.17,
+        "beta": [
+          0.36492,
+          1.09552
+        ]
+      },
+      "may2024_its_model": {
+        "r2": 0.7687,
+        "rss": 5.5062,
+        "aic": -135.31,
+        "bic": -126.93,
+        "beta": [
+          0.27311,
+          0.0068,
+          0.83714,
+          0.00351
+        ]
+      },
+      "pre_may2024_mean": 0.3649,
+      "post_may2024_mean": 1.4604,
+      "post_over_pre_ratio": 4.0,
+      "may2024_mw_p": 4.0799e-11,
+      "may2024_cliffs_delta": 0.9955,
+      "annualized_slope_pre_may2024": 0.0816,
+      "annualized_slope_post_may2024": 0.1237
+    },
+    "const_footprint_nic_pct": {
+      "pettitt": {
+        "split_start_index": 17,
+        "pettitt_K": 665.0,
+        "p_approx": 1.1314e-05,
+        "change_date": "2023-06-01"
+      },
+      "linear_model": {
+        "r2": 0.314,
+        "rss": 28.6263,
+        "aic": -40.4,
+        "bic": -36.21,
+        "beta": [
+          0.83714,
+          0.02698
+        ]
+      },
+      "best_step_date": "2023-06-01",
+      "best_step_model": {
+        "r2": 0.4291,
+        "rss": 23.8227,
+        "aic": -51.42,
+        "bic": -47.23,
+        "beta": [
+          0.76431,
+          1.21224
+        ]
+      },
+      "best_its_model": {
+        "r2": 0.4363,
+        "rss": 23.5199,
+        "aic": -48.19,
+        "bic": -39.81,
+        "beta": [
+          0.79882,
+          -0.00431,
+          1.11085,
+          0.01099
+        ]
+      },
+      "may2024_step_model": {
+        "r2": 0.3595,
+        "rss": 26.7248,
+        "aic": -44.53,
+        "bic": -40.34,
+        "beta": [
+          1.09853,
+          1.00228
+        ]
+      },
+      "may2024_its_model": {
+        "r2": 0.4078,
+        "rss": 24.712,
+        "aic": -45.22,
+        "bic": -36.85,
+        "beta": [
+          0.66976,
+          0.03176,
+          0.66404,
+          -0.03965
+        ]
+      },
+      "pre_may2024_mean": 1.0985,
+      "post_may2024_mean": 2.1008,
+      "post_over_pre_ratio": 1.91,
+      "may2024_mw_p": 1.2179e-06,
+      "may2024_cliffs_delta": 0.7321,
+      "annualized_slope_pre_may2024": 0.3811,
+      "annualized_slope_post_may2024": -0.0947
+    },
+    "const_footprint_nacp_pct": {
+      "pettitt": {
+        "split_start_index": 16,
+        "pettitt_K": 380.0,
+        "p_approx": 0.038689,
+        "change_date": "2023-05-01"
+      },
+      "linear_model": {
+        "r2": 0.0032,
+        "rss": 26.9312,
+        "aic": -44.06,
+        "bic": -39.87,
+        "beta": [
+          2.72132,
+          -0.00218
+        ]
+      },
+      "best_step_date": "2025-12-01",
+      "best_step_model": {
+        "r2": 0.1631,
+        "rss": 22.6112,
+        "aic": -54.55,
+        "bic": -50.37,
+        "beta": [
+          2.79956,
+          -0.65773
+        ]
+      },
+      "best_its_model": {
+        "r2": 0.3067,
+        "rss": 18.7299,
+        "aic": -61.85,
+        "bic": -53.48,
+        "beta": [
+          2.34425,
+          0.0198,
+          -0.82081,
+          -0.0718
+        ]
+      },
+      "may2024_step_model": {
+        "r2": 0.0003,
+        "rss": 27.0097,
+        "aic": -43.89,
+        "bic": -39.7,
+        "beta": [
+          2.64554,
+          0.02157
+        ]
+      },
+      "may2024_its_model": {
+        "r2": 0.4277,
+        "rss": 15.4621,
+        "aic": -73.36,
+        "bic": -64.98,
+        "beta": [
+          1.97886,
+          0.04938,
+          0.09581,
+          -0.10037
+        ]
+      },
+      "pre_may2024_mean": 2.6455,
+      "post_may2024_mean": 2.6671,
+      "post_over_pre_ratio": 1.01,
+      "may2024_mw_p": 0.87636,
+      "may2024_cliffs_delta": 0.0246,
+      "annualized_slope_pre_may2024": 0.5926,
+      "annualized_slope_post_may2024": -0.6118
+    },
+    "multi_events_per_1k_fh_all": {
+      "pettitt": {
+        "split_start_index": 27,
+        "pettitt_K": 811.0,
+        "p_approx": 3.1371e-08,
+        "change_date": "2024-04-01"
+      },
+      "linear_model": {
+        "r2": 0.4173,
+        "rss": 15439.3344,
+        "aic": 337.02,
+        "bic": 341.21,
+        "beta": [
+          2.17332,
+          0.78385
+        ]
+      },
+      "best_step_date": "2024-04-01",
+      "best_step_model": {
+        "r2": 0.5423,
+        "rss": 12127.3078,
+        "aic": 322.53,
+        "bic": 326.72,
+        "beta": [
+          8.1887,
+          31.10604
+        ]
+      },
+      "best_its_model": {
+        "r2": 0.5499,
+        "rss": 11927.1406,
+        "aic": 325.53,
+        "bic": 333.91,
+        "beta": [
+          3.96298,
+          0.32505,
+          28.07786,
+          -0.42022
+        ]
+      },
+      "may2024_step_model": {
+        "r2": 0.482,
+        "rss": 13724.1861,
+        "aic": 329.95,
+        "bic": 334.14,
+        "beta": [
+          9.69985,
+          29.2447
+        ]
+      },
+      "may2024_its_model": {
+        "r2": 0.5073,
+        "rss": 13053.8377,
+        "aic": 330.95,
+        "bic": 339.33,
+        "beta": [
+          1.54477,
+          0.60408,
+          21.05271,
+          -0.64067
+        ]
+      },
+      "pre_may2024_mean": 9.6998,
+      "post_may2024_mean": 38.9445,
+      "post_over_pre_ratio": 4.01,
+      "may2024_mw_p": 1.4477e-08,
+      "may2024_cliffs_delta": 0.8549,
+      "annualized_slope_pre_may2024": 7.249,
+      "annualized_slope_post_may2024": -0.4391
+    },
+    "multi_events_per_1k_fh_const": {
+      "pettitt": {
+        "split_start_index": 24,
+        "pettitt_K": 760.0,
+        "p_approx": 2.8006e-07,
+        "change_date": "2024-01-01"
+      },
+      "linear_model": {
+        "r2": 0.4,
+        "rss": 4573.0537,
+        "aic": 264.02,
+        "bic": 268.2,
+        "beta": [
+          2.33648,
+          0.41156
+        ]
+      },
+      "best_step_date": "2024-04-01",
+      "best_step_model": {
+        "r2": 0.5066,
+        "rss": 3760.17,
+        "aic": 252.27,
+        "bic": 256.46,
+        "beta": [
+          5.60916,
+          16.12442
+        ]
+      },
+      "best_its_model": {
+        "r2": 0.5282,
+        "rss": 3595.9337,
+        "aic": 253.59,
+        "bic": 261.97,
+        "beta": [
+          1.78458,
+          0.2942,
+          13.39198,
+          -0.38084
+        ]
+      },
+      "may2024_step_model": {
+        "r2": 0.4572,
+        "rss": 4136.9435,
+        "aic": 258.0,
+        "bic": 262.19,
+        "beta": [
+          6.3311,
+          15.27468
+        ]
+      },
+      "may2024_its_model": {
+        "r2": 0.4999,
+        "rss": 3811.6366,
+        "aic": 257.09,
+        "bic": 265.47,
+        "beta": [
+          0.75384,
+          0.41313,
+          10.37384,
+          -0.48343
+        ]
+      },
+      "pre_may2024_mean": 6.3311,
+      "post_may2024_mean": 21.6058,
+      "post_over_pre_ratio": 3.41,
+      "may2024_mw_p": 9.2095e-08,
+      "may2024_cliffs_delta": 0.8058,
+      "annualized_slope_pre_may2024": 4.9576,
+      "annualized_slope_post_may2024": -0.8435
+    }
+  },
+  "check4_crisis_window": {
+    "constant_cells_geography": {
+      "n_cells": 163,
+      "corridor_counts": {
+        "delhi_hub": 45,
+        "other_corridor": 118
+      },
+      "lat_range": [
+        23.46,
+        28.83
+      ],
+      "lon_range": [
+        59.95,
+        78.49
+      ],
+      "cells_within_250km_delhi": 45,
+      "cells_within_250km_lahore": 0,
+      "cells_west_of_66E_oman_edge": 118
+    },
+    "lag1_autocorrelation": {
+      "dynamic_dual_share": 0.1872,
+      "fixed_weight_dual_share": 0.1662,
+      "dual_low_pass_count": 0.1086,
+      "total_civil_passes": 0.8443
+    },
+    "phase_summaries": {
+      "pre_crisis_apr01_21": {
+        "n_days": 21,
+        "mean_total_passes_per_day": 9263.0,
+        "mean_dual_passes_per_day": 77.86,
+        "median_dual_passes_per_day": 80.0,
+        "total_dual_passes": 1635,
+        "mean_dynamic_dual_pct": 0.841,
+        "mean_fixed_weight_dual_pct": 0.841
+      },
+      "acute_may06_11": {
+        "n_days": 6,
+        "mean_total_passes_per_day": 5913.5,
+        "mean_dual_passes_per_day": 67.67,
+        "median_dual_passes_per_day": 65.5,
+        "total_dual_passes": 406,
+        "mean_dynamic_dual_pct": 1.159,
+        "mean_fixed_weight_dual_pct": 1.036
+      },
+      "full_crisis_apr22_may19": {
+        "n_days": 28,
+        "mean_total_passes_per_day": 7896.4,
+        "mean_dual_passes_per_day": 67.04,
+        "median_dual_passes_per_day": 60.0,
+        "total_dual_passes": 1877,
+        "mean_dynamic_dual_pct": 0.874,
+        "mean_fixed_weight_dual_pct": 0.854
+      },
+      "post_crisis_may20_27": {
+        "n_days": 8,
+        "mean_total_passes_per_day": 8350.2,
+        "mean_dual_passes_per_day": 75.75,
+        "median_dual_passes_per_day": 79.0,
+        "total_dual_passes": 606,
+        "mean_dynamic_dual_pct": 0.91,
+        "mean_fixed_weight_dual_pct": 0.935
+      }
+    },
+    "acute_vs_pre_tests": {
+      "acute_may06_11_vs_pre_dynamic_dual_share": {
+        "acute_mean": 0.01159,
+        "pre_mean": 0.00841,
+        "ratio_acute_over_pre": 1.377,
+        "mw_p": 0.041958,
+        "cliffs_delta": 0.5556,
+        "block_perm_L3": {
+          "block_len_days": 3,
+          "n_perm": 10000,
+          "obs_diff": 0.003175,
+          "p_two_sided": 0.0462
+        },
+        "block_perm_L6": {
+          "block_len_days": 6,
+          "n_perm": 10000,
+          "obs_diff": 0.003175,
+          "p_two_sided": 0.0478
+        }
+      },
+      "acute_may06_11_vs_pre_fixed_weight_dual_share": {
+        "acute_mean": 0.01036,
+        "pre_mean": 0.00841,
+        "ratio_acute_over_pre": 1.232,
+        "mw_p": 0.37576,
+        "cliffs_delta": 0.254,
+        "block_perm_L3": {
+          "block_len_days": 3,
+          "n_perm": 10000,
+          "obs_diff": 0.001949,
+          "p_two_sided": 0.25767
+        },
+        "block_perm_L6": {
+          "block_len_days": 6,
+          "n_perm": 10000,
+          "obs_diff": 0.001949,
+          "p_two_sided": 0.27447
+        }
+      },
+      "acute_may06_11_vs_pre_dual_low_pass_count": {
+        "acute_mean": 67.66667,
+        "pre_mean": 77.85714,
+        "ratio_acute_over_pre": 0.869,
+        "mw_p": 0.46586,
+        "cliffs_delta": -0.2063,
+        "block_perm_L3": {
+          "block_len_days": 3,
+          "n_perm": 10000,
+          "obs_diff": -10.190476,
+          "p_two_sided": 0.42206
+        },
+        "block_perm_L6": {
+          "block_len_days": 6,
+          "n_perm": 10000,
+          "obs_diff": -10.190476,
+          "p_two_sided": 0.40236
+        }
+      },
+      "acute_may06_11_vs_pre_total_civil_passes": {
+        "acute_mean": 5913.5,
+        "pre_mean": 9263.04762,
+        "ratio_acute_over_pre": 0.638,
+        "mw_p": 6.7565e-06,
+        "cliffs_delta": -1.0,
+        "block_perm_L3": {
+          "block_len_days": 3,
+          "n_perm": 10000,
+          "obs_diff": -3349.547619,
+          "p_two_sided": 0.0001
+        },
+        "block_perm_L6": {
+          "block_len_days": 6,
+          "n_perm": 10000,
+          "obs_diff": -3349.547619,
+          "p_two_sided": 0.0002
+        }
+      }
+    }
+  },
+  "check5_airports": {
+    "airports": {
+      "LHE": {
+        "iata": "LHE",
+        "name": "Lahore (Allama Iqbal)",
+        "country": "PK",
+        "by_year_100km": {
+          "2022": {
+            "n": 1626,
+            "dual": 44,
+            "multi_spoof": 11,
+            "dual_pct": 2.71,
+            "dual_ci95_pct": [
+              2.02,
+              3.61
+            ]
+          },
+          "2023": {
+            "n": 1890,
+            "dual": 340,
+            "multi_spoof": 20,
+            "dual_pct": 17.99,
+            "dual_ci95_pct": [
+              16.32,
+              19.79
+            ]
+          },
+          "2024": {
+            "n": 2803,
+            "dual": 943,
+            "multi_spoof": 399,
+            "dual_pct": 33.64,
+            "dual_ci95_pct": [
+              31.92,
+              35.41
+            ]
+          },
+          "2025": {
+            "n": 2462,
+            "dual": 734,
+            "multi_spoof": 190,
+            "dual_pct": 29.81,
+            "dual_ci95_pct": [
+              28.04,
+              31.65
+            ]
+          },
+          "2026": {
+            "n": 2850,
+            "dual": 1134,
+            "multi_spoof": 471,
+            "dual_pct": 39.79,
+            "dual_ci95_pct": [
+              38.01,
+              41.6
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 3319,
+            "dual": 861,
+            "multi_spoof": 261,
+            "dual_pct": 25.94
+          },
+          "overflight_ge10k": {
+            "n": 5933,
+            "dual": 1293,
+            "multi_spoof": 264,
+            "dual_pct": 21.79
+          },
+          "cruise_ge25k": {
+            "n": 5545,
+            "dual": 1187,
+            "multi_spoof": 233,
+            "dual_pct": 21.41
+          },
+          "alt_null": {
+            "n": 1,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "ATQ": {
+        "iata": "ATQ",
+        "name": "Amritsar (Sri Guru Ram Dass)",
+        "country": "IN",
+        "by_year_100km": {
+          "2022": {
+            "n": 1651,
+            "dual": 43,
+            "multi_spoof": 12,
+            "dual_pct": 2.6,
+            "dual_ci95_pct": [
+              1.94,
+              3.49
+            ]
+          },
+          "2023": {
+            "n": 1892,
+            "dual": 323,
+            "multi_spoof": 19,
+            "dual_pct": 17.07,
+            "dual_ci95_pct": [
+              15.44,
+              18.83
+            ]
+          },
+          "2024": {
+            "n": 2816,
+            "dual": 870,
+            "multi_spoof": 294,
+            "dual_pct": 30.89,
+            "dual_ci95_pct": [
+              29.22,
+              32.63
+            ]
+          },
+          "2025": {
+            "n": 2523,
+            "dual": 721,
+            "multi_spoof": 208,
+            "dual_pct": 28.58,
+            "dual_ci95_pct": [
+              26.85,
+              30.37
+            ]
+          },
+          "2026": {
+            "n": 2919,
+            "dual": 1141,
+            "multi_spoof": 510,
+            "dual_pct": 39.09,
+            "dual_ci95_pct": [
+              37.33,
+              40.87
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 3173,
+            "dual": 718,
+            "multi_spoof": 267,
+            "dual_pct": 22.63
+          },
+          "overflight_ge10k": {
+            "n": 5474,
+            "dual": 1042,
+            "multi_spoof": 299,
+            "dual_pct": 19.04
+          },
+          "cruise_ge25k": {
+            "n": 5225,
+            "dual": 970,
+            "multi_spoof": 255,
+            "dual_pct": 18.56
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "ISB": {
+        "iata": "ISB",
+        "name": "Islamabad Intl",
+        "country": "PK",
+        "by_year_100km": {
+          "2022": {
+            "n": 360,
+            "dual": 6,
+            "multi_spoof": 0,
+            "dual_pct": 1.67,
+            "dual_ci95_pct": [
+              0.77,
+              3.59
+            ]
+          },
+          "2023": {
+            "n": 574,
+            "dual": 23,
+            "multi_spoof": 4,
+            "dual_pct": 4.01,
+            "dual_ci95_pct": [
+              2.68,
+              5.94
+            ]
+          },
+          "2024": {
+            "n": 1176,
+            "dual": 77,
+            "multi_spoof": 2,
+            "dual_pct": 6.55,
+            "dual_ci95_pct": [
+              5.27,
+              8.11
+            ]
+          },
+          "2025": {
+            "n": 750,
+            "dual": 77,
+            "multi_spoof": 6,
+            "dual_pct": 10.27,
+            "dual_ci95_pct": [
+              8.29,
+              12.65
+            ]
+          },
+          "2026": {
+            "n": 1127,
+            "dual": 344,
+            "multi_spoof": 35,
+            "dual_pct": 30.52,
+            "dual_ci95_pct": [
+              27.9,
+              33.27
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 376,
+            "dual": 155,
+            "multi_spoof": 5,
+            "dual_pct": 41.22
+          },
+          "overflight_ge10k": {
+            "n": 1254,
+            "dual": 69,
+            "multi_spoof": 11,
+            "dual_pct": 5.5
+          },
+          "cruise_ge25k": {
+            "n": 1248,
+            "dual": 68,
+            "multi_spoof": 11,
+            "dual_pct": 5.45
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "DEL": {
+        "iata": "DEL",
+        "name": "Delhi (Indira Gandhi)",
+        "country": "IN",
+        "by_year_100km": {
+          "2022": {
+            "n": 5248,
+            "dual": 57,
+            "multi_spoof": 7,
+            "dual_pct": 1.09,
+            "dual_ci95_pct": [
+              0.84,
+              1.4
+            ]
+          },
+          "2023": {
+            "n": 5665,
+            "dual": 60,
+            "multi_spoof": 2,
+            "dual_pct": 1.06,
+            "dual_ci95_pct": [
+              0.82,
+              1.36
+            ]
+          },
+          "2024": {
+            "n": 6222,
+            "dual": 103,
+            "multi_spoof": 9,
+            "dual_pct": 1.66,
+            "dual_ci95_pct": [
+              1.37,
+              2.0
+            ]
+          },
+          "2025": {
+            "n": 6428,
+            "dual": 340,
+            "multi_spoof": 88,
+            "dual_pct": 5.29,
+            "dual_ci95_pct": [
+              4.77,
+              5.86
+            ]
+          },
+          "2026": {
+            "n": 6761,
+            "dual": 238,
+            "multi_spoof": 30,
+            "dual_pct": 3.52,
+            "dual_ci95_pct": [
+              3.11,
+              3.99
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 22994,
+            "dual": 470,
+            "multi_spoof": 80,
+            "dual_pct": 2.04
+          },
+          "overflight_ge10k": {
+            "n": 4549,
+            "dual": 146,
+            "multi_spoof": 9,
+            "dual_pct": 3.21
+          },
+          "cruise_ge25k": {
+            "n": 4323,
+            "dual": 144,
+            "multi_spoof": 9,
+            "dual_pct": 3.33
+          },
+          "alt_null": {
+            "n": 1,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "KHI": {
+        "iata": "KHI",
+        "name": "Karachi (Jinnah Intl)",
+        "country": "PK",
+        "by_year_100km": {
+          "2022": {
+            "n": 158,
+            "dual": 0,
+            "multi_spoof": 0,
+            "dual_pct": 0.0,
+            "dual_ci95_pct": [
+              0.0,
+              2.37
+            ]
+          },
+          "2023": {
+            "n": 508,
+            "dual": 9,
+            "multi_spoof": 0,
+            "dual_pct": 1.77,
+            "dual_ci95_pct": [
+              0.93,
+              3.33
+            ]
+          },
+          "2024": {
+            "n": 1923,
+            "dual": 28,
+            "multi_spoof": 0,
+            "dual_pct": 1.46,
+            "dual_ci95_pct": [
+              1.01,
+              2.1
+            ]
+          },
+          "2025": {
+            "n": 1670,
+            "dual": 57,
+            "multi_spoof": 5,
+            "dual_pct": 3.41,
+            "dual_ci95_pct": [
+              2.64,
+              4.4
+            ]
+          },
+          "2026": {
+            "n": 1501,
+            "dual": 103,
+            "multi_spoof": 3,
+            "dual_pct": 6.86,
+            "dual_ci95_pct": [
+              5.69,
+              8.25
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 2015,
+            "dual": 136,
+            "multi_spoof": 6,
+            "dual_pct": 6.75
+          },
+          "overflight_ge10k": {
+            "n": 1398,
+            "dual": 19,
+            "multi_spoof": 0,
+            "dual_pct": 1.36
+          },
+          "cruise_ge25k": {
+            "n": 1389,
+            "dual": 19,
+            "multi_spoof": 0,
+            "dual_pct": 1.37
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "IXJ": {
+        "iata": "IXJ",
+        "name": "Jammu (Satwari)",
+        "country": "IN",
+        "by_year_100km": {
+          "2022": {
+            "n": 507,
+            "dual": 18,
+            "multi_spoof": 0,
+            "dual_pct": 3.55,
+            "dual_ci95_pct": [
+              2.26,
+              5.54
+            ]
+          },
+          "2023": {
+            "n": 616,
+            "dual": 64,
+            "multi_spoof": 20,
+            "dual_pct": 10.39,
+            "dual_ci95_pct": [
+              8.22,
+              13.05
+            ]
+          },
+          "2024": {
+            "n": 625,
+            "dual": 79,
+            "multi_spoof": 56,
+            "dual_pct": 12.64,
+            "dual_ci95_pct": [
+              10.26,
+              15.48
+            ]
+          },
+          "2025": {
+            "n": 593,
+            "dual": 144,
+            "multi_spoof": 108,
+            "dual_pct": 24.28,
+            "dual_ci95_pct": [
+              21.0,
+              27.89
+            ]
+          },
+          "2026": {
+            "n": 854,
+            "dual": 365,
+            "multi_spoof": 352,
+            "dual_pct": 42.74,
+            "dual_ci95_pct": [
+              39.46,
+              46.08
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 299,
+            "dual": 31,
+            "multi_spoof": 27,
+            "dual_pct": 10.37
+          },
+          "overflight_ge10k": {
+            "n": 1683,
+            "dual": 231,
+            "multi_spoof": 217,
+            "dual_pct": 13.73
+          },
+          "cruise_ge25k": {
+            "n": 1106,
+            "dual": 175,
+            "multi_spoof": 172,
+            "dual_pct": 15.82
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "SXR": {
+        "iata": "SXR",
+        "name": "Srinagar (Sheikh ul-Alam)",
+        "country": "IN",
+        "by_year_100km": {
+          "2022": {
+            "n": 289,
+            "dual": 3,
+            "multi_spoof": 0,
+            "dual_pct": 1.04,
+            "dual_ci95_pct": [
+              0.35,
+              3.01
+            ]
+          },
+          "2023": {
+            "n": 339,
+            "dual": 14,
+            "multi_spoof": 2,
+            "dual_pct": 4.13,
+            "dual_ci95_pct": [
+              2.48,
+              6.81
+            ]
+          },
+          "2024": {
+            "n": 377,
+            "dual": 12,
+            "multi_spoof": 3,
+            "dual_pct": 3.18,
+            "dual_ci95_pct": [
+              1.83,
+              5.48
+            ]
+          },
+          "2025": {
+            "n": 305,
+            "dual": 9,
+            "multi_spoof": 4,
+            "dual_pct": 2.95,
+            "dual_ci95_pct": [
+              1.56,
+              5.51
+            ]
+          },
+          "2026": {
+            "n": 287,
+            "dual": 8,
+            "multi_spoof": 6,
+            "dual_pct": 2.79,
+            "dual_ci95_pct": [
+              1.42,
+              5.4
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 1,
+            "dual": 0,
+            "multi_spoof": 0,
+            "dual_pct": 0.0
+          },
+          "overflight_ge10k": {
+            "n": 555,
+            "dual": 3,
+            "multi_spoof": 2,
+            "dual_pct": 0.54
+          },
+          "cruise_ge25k": {
+            "n": 15,
+            "dual": 2,
+            "multi_spoof": 2,
+            "dual_pct": 13.33
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "MUX": {
+        "iata": "MUX",
+        "name": "Multan Intl",
+        "country": "PK",
+        "by_year_100km": {
+          "2022": {
+            "n": 146,
+            "dual": 3,
+            "multi_spoof": 0,
+            "dual_pct": 2.05,
+            "dual_ci95_pct": [
+              0.7,
+              5.87
+            ]
+          },
+          "2023": {
+            "n": 224,
+            "dual": 1,
+            "multi_spoof": 0,
+            "dual_pct": 0.45,
+            "dual_ci95_pct": [
+              0.08,
+              2.48
+            ]
+          },
+          "2024": {
+            "n": 363,
+            "dual": 19,
+            "multi_spoof": 2,
+            "dual_pct": 5.23,
+            "dual_ci95_pct": [
+              3.38,
+              8.03
+            ]
+          },
+          "2025": {
+            "n": 500,
+            "dual": 19,
+            "multi_spoof": 4,
+            "dual_pct": 3.8,
+            "dual_ci95_pct": [
+              2.45,
+              5.86
+            ]
+          },
+          "2026": {
+            "n": 764,
+            "dual": 48,
+            "multi_spoof": 6,
+            "dual_pct": 6.28,
+            "dual_ci95_pct": [
+              4.77,
+              8.23
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 77,
+            "dual": 3,
+            "multi_spoof": 0,
+            "dual_pct": 3.9
+          },
+          "overflight_ge10k": {
+            "n": 87,
+            "dual": 5,
+            "multi_spoof": 1,
+            "dual_pct": 5.75
+          },
+          "cruise_ge25k": {
+            "n": 86,
+            "dual": 5,
+            "multi_spoof": 1,
+            "dual_pct": 5.81
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      },
+      "PEW": {
+        "iata": "PEW",
+        "name": "Peshawar (Bacha Khan)",
+        "country": "PK",
+        "by_year_100km": {
+          "2022": {
+            "n": 71,
+            "dual": 2,
+            "multi_spoof": 0,
+            "dual_pct": 2.82,
+            "dual_ci95_pct": [
+              0.78,
+              9.7
+            ]
+          },
+          "2023": {
+            "n": 78,
+            "dual": 0,
+            "multi_spoof": 0,
+            "dual_pct": 0.0,
+            "dual_ci95_pct": [
+              0.0,
+              4.69
+            ]
+          },
+          "2024": {
+            "n": 6,
+            "dual": 1,
+            "multi_spoof": 1,
+            "dual_pct": 16.67,
+            "dual_ci95_pct": [
+              3.01,
+              56.35
+            ]
+          },
+          "2025": {
+            "n": 2,
+            "dual": 1,
+            "multi_spoof": 0,
+            "dual_pct": 50.0,
+            "dual_ci95_pct": [
+              9.45,
+              90.55
+            ]
+          },
+          "2026": {
+            "n": 1359,
+            "dual": 396,
+            "multi_spoof": 36,
+            "dual_pct": 29.14,
+            "dual_ci95_pct": [
+              26.78,
+              31.61
+            ]
+          }
+        },
+        "alt_split_50km": {
+          "low_lt10k": {
+            "n": 76,
+            "dual": 22,
+            "multi_spoof": 1,
+            "dual_pct": 28.95
+          },
+          "overflight_ge10k": {
+            "n": 631,
+            "dual": 146,
+            "multi_spoof": 7,
+            "dual_pct": 23.14
+          },
+          "cruise_ge25k": {
+            "n": 614,
+            "dual": 145,
+            "multi_spoof": 7,
+            "dual_pct": 23.62
+          },
+          "alt_null": {
+            "n": 0,
+            "dual": 0,
+            "dual_pct": 0.0
+          }
+        }
+      }
+    },
+    "lhe_atq_overlap": {
+      "great_circle_distance_km": 42.7,
+      "geometric_area_overlap_100km_pct": 73.0,
+      "geometric_area_overlap_50km_pct": 47.3,
+      "passes_100km_counts": {
+        "lhe_only": 132,
+        "atq_only": 302,
+        "both": 11499
+      },
+      "pct_of_lhe_100km_also_in_atq": 98.9,
+      "pct_of_atq_100km_also_in_lhe": 97.4,
+      "passes_50km_counts": {
+        "lhe_only": 772,
+        "atq_only": 166,
+        "both": 8481
+      },
+      "pct_of_lhe_50km_also_in_atq": 91.7,
+      "pct_of_atq_50km_also_in_lhe": 98.1
+    }
+  },
+  "check6_detectors_and_kappa": {
+    "confusion_tables_test_n62": {
+      "task_any_test_n62": {
+        "R_NIC_LT5": {
+          "tp": 52,
+          "fp": 8,
+          "fn": 1,
+          "tn": 49,
+          "precision": 0.8667,
+          "recall": 0.9811,
+          "f1": 0.9204
+        },
+        "R_DUAL_INT": {
+          "tp": 29,
+          "fp": 1,
+          "fn": 24,
+          "tn": 56,
+          "precision": 0.9667,
+          "recall": 0.5472,
+          "f1": 0.6988
+        },
+        "R_MULTI_DET_GE2": {
+          "tp": 21,
+          "fp": 5,
+          "fn": 32,
+          "tn": 52,
+          "precision": 0.8077,
+          "recall": 0.3962,
+          "f1": 0.5316
+        },
+        "R_CAL (nic_lt5)": {
+          "tp": 52,
+          "fp": 8,
+          "fn": 1,
+          "tn": 49,
+          "precision": 0.8667,
+          "recall": 0.9811,
+          "f1": 0.9204
+        },
+        "ML_IF_q95": {
+          "tp": 53,
+          "fp": 18,
+          "fn": 0,
+          "tn": 39,
+          "precision": 0.7465,
+          "recall": 1.0,
+          "f1": 0.8548
+        },
+        "ML_LOF_q95": {
+          "tp": 53,
+          "fp": 19,
+          "fn": 0,
+          "tn": 38,
+          "precision": 0.7361,
+          "recall": 1.0,
+          "f1": 0.848
+        },
+        "ML_SEQ_AE_q95": {
+          "tp": 51,
+          "fp": 15,
+          "fn": 2,
+          "tn": 42,
+          "precision": 0.7727,
+          "recall": 0.9623,
+          "f1": 0.8571
+        },
+        "ML_ENSEMBLE_q95": {
+          "tp": 53,
+          "fp": 20,
+          "fn": 0,
+          "tn": 37,
+          "precision": 0.726,
+          "recall": 1.0,
+          "f1": 0.8413
+        },
+        "ML_IF_cal": {
+          "tp": 46,
+          "fp": 6,
+          "fn": 7,
+          "tn": 51,
+          "precision": 0.8846,
+          "recall": 0.8679,
+          "f1": 0.8762
+        },
+        "ML_LOF_cal": {
+          "tp": 51,
+          "fp": 8,
+          "fn": 2,
+          "tn": 49,
+          "precision": 0.8644,
+          "recall": 0.9623,
+          "f1": 0.9107
+        },
+        "ML_SEQ_AE_cal": {
+          "tp": 49,
+          "fp": 8,
+          "fn": 4,
+          "tn": 49,
+          "precision": 0.8596,
+          "recall": 0.9245,
+          "f1": 0.8909
+        },
+        "ML_ENSEMBLE_cal": {
+          "tp": 51,
+          "fp": 8,
+          "fn": 2,
+          "tn": 49,
+          "precision": 0.8644,
+          "recall": 0.9623,
+          "f1": 0.9107
+        }
+      },
+      "task_spoof_test_n62": {
+        "R_D1_kinematic": {
+          "tp": 12,
+          "fp": 28,
+          "fn": 5,
+          "tn": 65,
+          "precision": 0.3,
+          "recall": 0.7059,
+          "f1": 0.4211
+        },
+        "R_D2_convergence": {
+          "tp": 2,
+          "fp": 19,
+          "fn": 15,
+          "tn": 74,
+          "precision": 0.0952,
+          "recall": 0.1176,
+          "f1": 0.1053
+        },
+        "R_D3_altitude": {
+          "tp": 7,
+          "fp": 7,
+          "fn": 10,
+          "tn": 86,
+          "precision": 0.5,
+          "recall": 0.4118,
+          "f1": 0.4516
+        },
+        "R_D5_integrity_seq": {
+          "tp": 10,
+          "fp": 21,
+          "fn": 7,
+          "tn": 72,
+          "precision": 0.3226,
+          "recall": 0.5882,
+          "f1": 0.4167
+        },
+        "R_MULTI_DET_GE2": {
+          "tp": 12,
+          "fp": 14,
+          "fn": 5,
+          "tn": 79,
+          "precision": 0.4615,
+          "recall": 0.7059,
+          "f1": 0.5581
+        },
+        "R_CAL (d1_and_dual)": {
+          "tp": 9,
+          "fp": 6,
+          "fn": 8,
+          "tn": 87,
+          "precision": 0.6,
+          "recall": 0.5294,
+          "f1": 0.5625
+        },
+        "ML_IF_q95": {
+          "tp": 17,
+          "fp": 54,
+          "fn": 0,
+          "tn": 39,
+          "precision": 0.2394,
+          "recall": 1.0,
+          "f1": 0.3864
+        },
+        "ML_LOF_q95": {
+          "tp": 17,
+          "fp": 55,
+          "fn": 0,
+          "tn": 38,
+          "precision": 0.2361,
+          "recall": 1.0,
+          "f1": 0.382
+        },
+        "ML_SEQ_AE_q95": {
+          "tp": 17,
+          "fp": 49,
+          "fn": 0,
+          "tn": 44,
+          "precision": 0.2576,
+          "recall": 1.0,
+          "f1": 0.4096
+        },
+        "ML_ENSEMBLE_q95": {
+          "tp": 17,
+          "fp": 56,
+          "fn": 0,
+          "tn": 37,
+          "precision": 0.2329,
+          "recall": 1.0,
+          "f1": 0.3778
+        },
+        "ML_IF_cal": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 7,
+          "tn": 92,
+          "precision": 0.9091,
+          "recall": 0.5882,
+          "f1": 0.7143
+        },
+        "ML_LOF_cal": {
+          "tp": 15,
+          "fp": 6,
+          "fn": 2,
+          "tn": 87,
+          "precision": 0.7143,
+          "recall": 0.8824,
+          "f1": 0.7895
+        },
+        "ML_SEQ_AE_cal": {
+          "tp": 11,
+          "fp": 3,
+          "fn": 6,
+          "tn": 90,
+          "precision": 0.7857,
+          "recall": 0.6471,
+          "f1": 0.7097
+        },
+        "ML_ENSEMBLE_cal": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 5,
+          "tn": 90,
+          "precision": 0.8,
+          "recall": 0.7059,
+          "f1": 0.75
+        }
+      }
+    },
+    "paired_bootstrap_tests": {
+      "task_any_test_ML_LOF_cal_vs_R_NIC_LT5": {
+        "f1_a": 0.9107,
+        "f1_b": 0.9204,
+        "delta_f1_a_minus_b": -0.0096,
+        "delta_f1_ci95": [
+          -0.0514,
+          0.0289
+        ],
+        "p_two_sided_f1": 0.6748,
+        "delta_pr_auc": 0.0724,
+        "delta_pr_auc_ci95": [
+          0.0119,
+          0.1412
+        ],
+        "delta_roc_auc": 0.0329,
+        "delta_roc_auc_ci95": [
+          -0.0031,
+          0.076
+        ]
+      },
+      "task_any_test_ML_LOF_q95_vs_R_NIC_LT5": {
+        "f1_a": 0.848,
+        "f1_b": 0.9204,
+        "delta_f1_a_minus_b": -0.0724,
+        "delta_f1_ci95": [
+          -0.1176,
+          -0.0267
+        ],
+        "p_two_sided_f1": 0.0016
+      },
+      "task_any_full_ML_LOF_q95_vs_R_NIC_LT5": {
+        "f1_a": 0.8438,
+        "f1_b": 0.9106,
+        "delta_f1_a_minus_b": -0.0669,
+        "delta_f1_ci95": [
+          -0.0965,
+          -0.0374
+        ],
+        "p_two_sided_f1": 0.0
+      },
+      "task_spoof_test_ML_SEQ_AE_cal_vs_R_MULTI_DET_GE2": {
+        "f1_a": 0.7097,
+        "f1_b": 0.5581,
+        "delta_f1_a_minus_b": 0.1515,
+        "delta_f1_ci95": [
+          -0.0857,
+          0.3531
+        ],
+        "p_two_sided_f1": 0.1928,
+        "delta_pr_auc": 0.4531,
+        "delta_pr_auc_ci95": [
+          0.2373,
+          0.637
+        ],
+        "delta_roc_auc": 0.1705,
+        "delta_roc_auc_ci95": [
+          0.0449,
+          0.2966
+        ]
+      },
+      "task_spoof_test_ML_SEQ_AE_cal_vs_best_cal_rule": {
+        "f1_a": 0.7097,
+        "f1_b": 0.5625,
+        "delta_f1_a_minus_b": 0.1472,
+        "delta_f1_ci95": [
+          -0.1181,
+          0.3972
+        ],
+        "p_two_sided_f1": 0.2876
+      },
+      "task_spoof_test_ML_SEQ_AE_q95_vs_R_MULTI_DET_GE2": {
+        "f1_a": 0.4096,
+        "f1_b": 0.5581,
+        "delta_f1_a_minus_b": -0.1485,
+        "delta_f1_ci95": [
+          -0.3023,
+          0.0138
+        ],
+        "p_two_sided_f1": 0.072
+      },
+      "task_spoof_full_ML_SEQ_AE_q95_vs_R_MULTI_DET_GE2": {
+        "f1_a": 0.4302,
+        "f1_b": 0.6022,
+        "delta_f1_a_minus_b": -0.1719,
+        "delta_f1_ci95": [
+          -0.272,
+          -0.064
+        ],
+        "p_two_sided_f1": 0.0024
+      }
+    },
+    "calibrated_rules_comparison": {
+      "task_any_best_val_rule": {
+        "selected_on_val": "nic_lt5",
+        "val_metrics": {
+          "tp": 55,
+          "fp": 12,
+          "fn": 0,
+          "tn": 53,
+          "precision": 0.8209,
+          "recall": 1.0,
+          "f1": 0.9016
+        },
+        "test_metrics": {
+          "tp": 52,
+          "fp": 8,
+          "fn": 1,
+          "tn": 49,
+          "precision": 0.8667,
+          "recall": 0.9811,
+          "f1": 0.9204
+        },
+        "all_val_candidates_f1": {
+          "nic_lt5": 0.9016,
+          "nic_lt6": 0.9016,
+          "nic_lt7": 0.9016,
+          "dual_int": 0.7083,
+          "nic_lt5_or_multi": 0.8661,
+          "nic_lt5_or_core": 0.7971,
+          "frac_nic_ge10pct": 0.875
+        }
+      },
+      "task_spoof_best_val_rule": {
+        "selected_on_val": "d1_and_dual",
+        "val_metrics": {
+          "tp": 16,
+          "fp": 2,
+          "fn": 4,
+          "tn": 98,
+          "precision": 0.8889,
+          "recall": 0.8,
+          "f1": 0.8421
+        },
+        "test_metrics": {
+          "tp": 9,
+          "fp": 6,
+          "fn": 8,
+          "tn": 87,
+          "precision": 0.6,
+          "recall": 0.5294,
+          "f1": 0.5625
+        },
+        "all_val_candidates_f1": {
+          "multi_all_ge2": 0.64,
+          "multi_core_ge2": 0.7442,
+          "d1_and_dual": 0.8421,
+          "core_ge1_and_dual": 0.7826,
+          "imp_gt1500_or_alt_gt2500": 0.7547,
+          "imp_gt2000_and_nic_lt5": 0.8108,
+          "imp_gt1200_and_alt_gt2500": 0.7273
+        }
+      }
+    },
+    "ablation_delta_ci95": {
+      "minus_integrity": {
+        "IF_any": {
+          "delta_pr_auc": -0.0931,
+          "delta_pr_auc_ci95": [
+            -0.1305,
+            -0.0588
+          ],
+          "delta_roc_auc": -0.1148,
+          "delta_roc_auc_ci95": [
+            -0.1583,
+            -0.0763
+          ]
+        },
+        "IF_spoof": {
+          "delta_pr_auc": 0.0194,
+          "delta_pr_auc_ci95": [
+            -0.0292,
+            0.0709
+          ],
+          "delta_roc_auc": 0.0081,
+          "delta_roc_auc_ci95": [
+            -0.0053,
+            0.0238
+          ]
+        },
+        "LOF_any": {
+          "delta_pr_auc": -0.1114,
+          "delta_pr_auc_ci95": [
+            -0.1503,
+            -0.0736
+          ],
+          "delta_roc_auc": -0.1284,
+          "delta_roc_auc_ci95": [
+            -0.1755,
+            -0.0864
+          ]
+        },
+        "LOF_spoof": {
+          "delta_pr_auc": -0.0128,
+          "delta_pr_auc_ci95": [
+            -0.0461,
+            0.0215
+          ],
+          "delta_roc_auc": -0.0007,
+          "delta_roc_auc_ci95": [
+            -0.0057,
+            0.0048
+          ]
+        }
+      },
+      "minus_kinematics": {
+        "IF_any": {
+          "delta_pr_auc": -0.0263,
+          "delta_pr_auc_ci95": [
+            -0.0512,
+            0.0019
+          ],
+          "delta_roc_auc": -0.0063,
+          "delta_roc_auc_ci95": [
+            -0.0206,
+            0.0074
+          ]
+        },
+        "IF_spoof": {
+          "delta_pr_auc": -0.1676,
+          "delta_pr_auc_ci95": [
+            -0.2447,
+            -0.0737
+          ],
+          "delta_roc_auc": -0.0374,
+          "delta_roc_auc_ci95": [
+            -0.0597,
+            -0.0192
+          ]
+        },
+        "LOF_any": {
+          "delta_pr_auc": -0.0264,
+          "delta_pr_auc_ci95": [
+            -0.0723,
+            0.0183
+          ],
+          "delta_roc_auc": -0.0154,
+          "delta_roc_auc_ci95": [
+            -0.0395,
+            0.0084
+          ]
+        },
+        "LOF_spoof": {
+          "delta_pr_auc": -0.3787,
+          "delta_pr_auc_ci95": [
+            -0.5245,
+            -0.2235
+          ],
+          "delta_roc_auc": -0.183,
+          "delta_roc_auc_ci95": [
+            -0.2505,
+            -0.1131
+          ]
+        }
+      },
+      "minus_altitude": {
+        "IF_any": {
+          "delta_pr_auc": 0.0194,
+          "delta_pr_auc_ci95": [
+            -0.0069,
+            0.0481
+          ],
+          "delta_roc_auc": 0.0059,
+          "delta_roc_auc_ci95": [
+            -0.0061,
+            0.0193
+          ]
+        },
+        "IF_spoof": {
+          "delta_pr_auc": 0.0097,
+          "delta_pr_auc_ci95": [
+            -0.0559,
+            0.0871
+          ],
+          "delta_roc_auc": -0.0164,
+          "delta_roc_auc_ci95": [
+            -0.0468,
+            0.0083
+          ]
+        },
+        "LOF_any": {
+          "delta_pr_auc": -0.0069,
+          "delta_pr_auc_ci95": [
+            -0.0234,
+            0.0088
+          ],
+          "delta_roc_auc": -0.0011,
+          "delta_roc_auc_ci95": [
+            -0.0122,
+            0.0111
+          ]
+        },
+        "LOF_spoof": {
+          "delta_pr_auc": -0.1206,
+          "delta_pr_auc_ci95": [
+            -0.1944,
+            -0.0293
+          ],
+          "delta_roc_auc": -0.0318,
+          "delta_roc_auc_ci95": [
+            -0.0637,
+            -0.0101
+          ]
+        }
+      },
+      "minus_context": {
+        "IF_any": {
+          "delta_pr_auc": 0.0035,
+          "delta_pr_auc_ci95": [
+            -0.0147,
+            0.0262
+          ],
+          "delta_roc_auc": -0.0015,
+          "delta_roc_auc_ci95": [
+            -0.009,
+            0.0062
+          ]
+        },
+        "IF_spoof": {
+          "delta_pr_auc": 0.0338,
+          "delta_pr_auc_ci95": [
+            -0.0095,
+            0.0958
+          ],
+          "delta_roc_auc": 0.0071,
+          "delta_roc_auc_ci95": [
+            -0.0,
+            0.0147
+          ]
+        },
+        "LOF_any": {
+          "delta_pr_auc": -0.0222,
+          "delta_pr_auc_ci95": [
+            -0.0562,
+            0.012
+          ],
+          "delta_roc_auc": -0.0014,
+          "delta_roc_auc_ci95": [
+            -0.014,
+            0.0102
+          ]
+        },
+        "LOF_spoof": {
+          "delta_pr_auc": -0.0784,
+          "delta_pr_auc_ci95": [
+            -0.151,
+            0.0168
+          ],
+          "delta_roc_auc": -0.0035,
+          "delta_roc_auc_ci95": [
+            -0.0108,
+            0.0028
+          ]
+        }
+      }
+    },
+    "kappa_bootstrap_ci95": {
+      "n_shared": 56,
+      "kappa_multiclass": 0.608,
+      "kappa_multiclass_ci95": [
+        0.4465,
+        0.7551
+      ],
+      "kappa_binary_interference": 0.7789,
+      "kappa_binary_ci95": [
+        0.5979,
+        0.9278
+      ]
+    }
+  },
+  "check7_accounting": {
+    "row_accounting": {
+      "total_civil_airborne_rows": 12652774,
+      "is_genuine_adsb_count": 11503555,
+      "source_msg_type_other_count": 1139725,
+      "is_mlat_count": 4706,
+      "mlat_and_genuine_overlap": 0,
+      "mlat_and_other_overlap": 0,
+      "sum_three_reported": 12647986,
+      "difference_total_minus_sum3": 4788,
+      "by_source_msg_type": {
+        "adsb_icao": 11503555,
+        "other": 1139725,
+        "mlat": 4441,
+        "adsc": 4095,
+        "mode_s": 956,
+        "adsr_icao": 1,
+        "adsb_icao_nt": 1
+      },
+      "by_msg_type_and_mlat": {
+        "adsb_icao|mlat=False": 11503555,
+        "other|mlat=False": 1139725,
+        "mlat|mlat=True": 4441,
+        "adsc|mlat=False": 4095,
+        "mode_s|mlat=False": 691,
+        "mode_s|mlat=True": 265,
+        "adsr_icao|mlat=False": 1,
+        "adsb_icao_nt|mlat=False": 1
+      }
+    },
+    "flight_hour_accounting": {
+      "total_fh_all_genuine_adsb": 123510.59,
+      "total_fh_alt_baro_null": 105.45,
+      "obs_alt_baro_null": 5690,
+      "total_dual_low_fh": 1590.34,
+      "dual_low_fh_by_band": {
+        "lt10k": 162.57,
+        "10k_25k": 174.13,
+        "ge25k": 1251.73
+      },
+      "sum_dual_low_fh_bands": 1588.43,
+      "dual_low_fh_alt_baro_null": 1.91,
+      "obs_dual_low_alt_baro_null": 51,
+      "residual_after_null_accounted": -0.0
+    }
+  }
+}

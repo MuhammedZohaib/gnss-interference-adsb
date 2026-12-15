@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:36.621185+00:00",
+  "config_hash": "b2c1e7e573ab",
+  "overwrite": false,
+  "partitions_processed": 3,
+  "total_rows": 368879,
+  "overall_peak_ram_mb": 64.31,
+  "runs": [
+    {
+      "source": "adsbx_readsb_hist",
+      "input_path": "data\\raw\\adsbx_samples\\2025\\05\\01",
+      "output_path": "data\\interim\\unified\\date=2025-05-01\\adsbx_readsb_hist.parquet",
+      "status": "skipped_cached",
+      "rows_written": 142875,
+      "files_read": 0,
+      "elapsed_sec": 0.004,
+      "peak_ram_mb": 63.83,
+      "date": "2025-05-01"
+    },
+    {
+      "source": "adsbx_readsb_hist",
+      "input_path": "data\\raw\\adsbx_samples\\2025\\06\\01",
+      "output_path": "data\\interim\\unified\\date=2025-06-01\\adsbx_readsb_hist.parquet",
+      "status": "skipped_cached",
+      "rows_written": 140023,
+      "files_read": 0,
+      "elapsed_sec": 0.001,
+      "peak_ram_mb": 64.04,
+      "date": "2025-06-01"
+    },
+    {
+      "source": "adsblol_trace",
+      "input_path": "data\\raw\\adsblol\\2025-05-01\\bbox_traces.jsonl.gz",
+      "output_path": "data\\interim\\unified\\date=2025-05-01\\adsblol_trace.parquet",
+      "status": "skipped_cached",
+      "rows_written": 85981,
+      "traces_read": 0,
+      "elapsed_sec": 0.001,
+      "peak_ram_mb": 64.2,
+      "date": "2025-05-01"
+    }
+  ]
+}

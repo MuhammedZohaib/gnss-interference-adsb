@@ -1,0 +1,37 @@
+{
+  "config_hash": "b2c1e7e573ab",
+  "random_seed": 42,
+  "total_sampled": 280,
+  "intra_rater_subset_size": 56,
+  "by_stratum": {
+    "d5_integrity_seq": 26,
+    "pure_jamming": 40,
+    "unflagged_control": 60,
+    "d3_altitude": 22,
+    "d1_kinematic": 40,
+    "d2_convergence": 29,
+    "multi_detector": 63
+  },
+  "by_period": {
+    "post_crisis_2025_2026": 71,
+    "pre_crisis_2025": 59,
+    "baseline_2022_2024": 91,
+    "crisis_2025": 59
+  },
+  "by_region": {
+    "karachi_sindh": 56,
+    "other_corridor": 79,
+    "delhi_hub": 83,
+    "punjab_border": 62
+  },
+  "by_source": {
+    "adsbx_readsb_hist": 213,
+    "adsblol_trace": 67
+  },
+  "manifest_sha256": "1936968cceca812c",
+  "outputs": {
+    "manifest_csv": "data\\gold\\sample_manifest.csv",
+    "intra_rater_csv": "data\\gold\\intra_rater_subset.csv",
+    "viz_cache_dir": "data\\interim\\gold_viz_cache"
+  }
+}

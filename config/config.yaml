@@ -1,0 +1,93 @@
+# this study configuration — single source of truth for all pipeline parameters.
+# Edit values here rather than hardcoding parameters in src/.
+
+project:
+  name: "gnss-interference-adsb"
+  timezone: "Asia/Karachi"
+
+reproducibility:
+  random_seed: 42
+
+paths:
+  # Point raw_data_dir to an external drive when downloading large archives.
+  raw_data_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  gold_dir: "data/gold"
+  figures_dir: "figures"
+
+bbox:
+  # South Asia study region: Pakistan, Afghanistan, and northwest India
+  lat_min: 23.0
+  lat_max: 37.5
+  lon_min: 60.0
+  lon_max: 80.0
+
+spatial:
+  h3_resolution: 5
+  h3_sensitivity_resolutions: [4, 5]
+
+jamming:
+  nic_threshold: 5
+  nacp_threshold: 8
+  nic_sensitivity_thresholds: [4, 5, 6]
+  min_aircraft_per_cell: 10
+  min_aircraft_sensitivity: [5, 10, 20]
+
+spoofing:
+  # Detector thresholds (D1-D5) and spatiotemporal event grouping
+  max_implied_speed_kmh: 1200.0
+  speed_mismatch_kmh: 250.0
+  d1_min_dt_sec: 2.0
+  teleport_dist_km: 25.0
+  teleport_max_dt_sec: 60.0
+  cluster_radius_km: 15.0
+  cluster_time_window_sec: 120
+  cluster_min_aircraft: 3
+  alt_divergence_ft: 2500.0
+  alt_min_baro_ft: 5000.0
+  mlat_disagreement_km: 5.0
+  mlat_max_time_diff_sec: 30.0
+  d5_nic_recovery_threshold: 7
+  d5_recovery_offset_km: 10.0
+  d5_max_sequence_duration_sec: 1800.0
+  event_group_window_sec: 900.0
+
+windows:
+  crisis:
+    start: "2025-04-15"
+    end: "2025-06-15"
+  baseline_2024:
+    start: "2024-04-15"
+    end: "2024-06-15"
+  monthly_samples:
+    start: "2023-01-01"
+    # Verified available through 2026-12-01 in M2
+    end: "2026-12-01"
+
+compute:
+  # Laptop constraints: 8-16 GB RAM, stream and chunk
+  chunk_size_rows: 100000
+  max_ram_gb: 6
+
+parsing:
+  # Max age (seconds) to carry forward readsb trace pt[8] integrity fields (nic/nac_p/rc/sil/version).
+  # Absent fields outside this window stay strictly null (never defaulted to 0).
+  trace_integrity_carry_forward_sec: 30.0
+
+ml:
+  # Milestone 8 unsupervised ML comparison parameters (strict temporal split before crisis onset)
+  temporal_split_date: "2025-04-22"
+  background_train_windows: 2000
+  sequence_bins: 16
+  unsupervised_quantile: 0.95
+  bootstrap_resamples: 1000
+  if_n_estimators: 300
+  lof_n_neighbors: 35
+  ae_hidden_layers: [48, 12, 48]
+  ae_max_iter: 300
+
+privacy:
+  exclude_military: true
+  aggregate_only_release: true
+  salt_env_var: "GNSS_ADSB_HASH_SALT"

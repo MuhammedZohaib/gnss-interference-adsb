@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gnss-interference-adsb"
+version = "0.1.0"
+description = "GNSS Interference over Pakistan and Northwest India, 2022-2026: Evidence from ADS-B Data"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Muhammed Zohaib" },
+]
+dependencies = [
+    "dash>=4.5.2",
+    "duckdb>=1.1.0",
+    "h3>=4.1.0",
+    "httpx>=0.27.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "plotly>=7.2.0",
+    "polars>=1.15.0",
+    "pyarrow>=18.0.0",
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+opensky = [
+    "pyopensky>=2.10",
+]
+viz = [
+    "folium>=0.18.0",
+]
+label = [
+    "streamlit>=1.40.0",
+]
+ml-deep = [
+    "torch>=2.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gnss_adsb"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
