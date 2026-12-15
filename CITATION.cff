@@ -4,7 +4,7 @@ title: "GNSS Interference over Pakistan and Northwest India, 2022-2026: Evidence
 type: software
 authors:
   - family-names: "Zohaib"
-    given-names: "Muhammed"
+    given-names: "Muhammad"
     orcid: "https://orcid.org/0009-0008-7059-5595"
 license: MIT
 repository-code: "https://github.com/MuhammedZohaib/gnss-interference-adsb"

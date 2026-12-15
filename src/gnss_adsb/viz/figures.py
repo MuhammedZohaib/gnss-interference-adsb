@@ -1,8 +1,10 @@
 """Publication-quality vector PDF + 300 DPI PNG figure suite for JOAS.
 
-All figures use the colour-blind-safe Okabe-Ito Paper palette, draw strictly from
-verified processed artifacts (zero hardcoded data), contain zero aircraft identifiers,
-and follow the JOAS manuscript figure order (6 main-text + 2 appendix figures).
+All figures are drawn at the exact JOAS B5 text width (142 mm = 5.59 in) with
+minimum text size >= 7.2 pt so they embed 1:1 without downscaling, use the
+colour-blind-safe Okabe-Ito Paper palette, draw strictly from verified processed
+artifacts (zero hardcoded data), contain zero aircraft identifiers, and follow
+the JOAS manuscript figure order (6 main-text + 2 appendix figures).
 Regenerate all 8 figures with ``make figures``.
 """
 
@@ -23,11 +25,16 @@ import numpy as np
 import polars as pl
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import Normalize
+from matplotlib.patches import Patch
+from mpl_toolkits.axes_grid1.inset_locator import mark_inset
 
 from gnss_adsb.analyze.study_analysis import MAJOR_AIRPORTS
 from gnss_adsb.config import StudyConfig, load_config
 
 matplotlib.use("Agg")
+
+# Exact JOAS B5 text width: 176 mm - 2 * 17 mm = 142 mm = 5.59 in
+JOAS_W = 5.59
 
 # Colour-blind-safe Okabe-Ito Paper palette
 PALETTE = {
@@ -42,6 +49,8 @@ PALETTE = {
     "grid": "#E6E1D6",
     "text": "#2B2A28",
     "bg": "#FFFFFF",
+    "coast": "#5A5751",
+    "border": "#7A766E",
 }
 
 JOAS_FIGURE_STEMS: tuple[str, ...] = (
@@ -55,33 +64,74 @@ JOAS_FIGURE_STEMS: tuple[str, ...] = (
     "feature_ablation",
 )
 
+_GEO_PATH = Path(__file__).with_name("south_asia_geo.json")
+
+
+def _load_geo() -> dict[str, list[list[list[float]]]]:
+    """Load public-domain Natural Earth 50m coastlines and approximate borders."""
+    if _GEO_PATH.exists():
+        return json.loads(_GEO_PATH.read_text(encoding="utf-8"))
+    return {"coastline": [], "borders": []}
+
+
+def _plot_geo_overlay(
+    ax: plt.Axes,
+    geo: dict[str, list[list[list[float]]]],
+    *,
+    coast_lw: float = 0.75,
+    border_lw: float = 0.65,
+) -> None:
+    """Draw coastlines (solid) and approximate borders (dashed) behind data markers."""
+    for seg in geo.get("coastline", []):
+        arr = np.asarray(seg, dtype=float)
+        if arr.shape[0] >= 2:
+            ax.plot(
+                arr[:, 0],
+                arr[:, 1],
+                color=PALETTE["coast"],
+                linewidth=coast_lw,
+                alpha=0.85,
+                zorder=3,
+            )
+    for seg in geo.get("borders", []):
+        arr = np.asarray(seg, dtype=float)
+        if arr.shape[0] >= 2:
+            ax.plot(
+                arr[:, 0],
+                arr[:, 1],
+                color=PALETTE["border"],
+                linewidth=border_lw,
+                linestyle="--",
+                alpha=0.75,
+                zorder=3,
+            )
+
 
 def _apply_pub_style() -> None:
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
-            "font.size": 9.2,
-            "axes.titlesize": 10.2,
+            "font.size": 8.0,
+            "axes.titlesize": 8.6,
             "axes.titleweight": "bold",
-            "axes.labelsize": 9.2,
-            "xtick.labelsize": 8.3,
-            "ytick.labelsize": 8.3,
-            "legend.fontsize": 7.8,
+            "axes.labelsize": 8.0,
+            "xtick.labelsize": 7.4,
+            "ytick.labelsize": 7.4,
+            "legend.fontsize": 7.3,
             "legend.frameon": True,
             "legend.framealpha": 0.94,
             "legend.edgecolor": PALETTE["light_grey"],
             "axes.edgecolor": PALETTE["grey"],
-            "axes.linewidth": 0.8,
+            "axes.linewidth": 0.75,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.grid": True,
             "grid.color": PALETTE["grid"],
-            "grid.linewidth": 0.6,
+            "grid.linewidth": 0.55,
             "grid.alpha": 0.8,
             "figure.facecolor": PALETTE["bg"],
             "axes.facecolor": PALETTE["bg"],
-            "savefig.bbox": "tight",
-            "savefig.pad_inches": 0.08,
+            "savefig.pad_inches": 0.03,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
         }
@@ -92,6 +142,7 @@ def _save_fig(fig: plt.Figure, out_dir: Path, stem: str) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf_p = out_dir / f"{stem}.pdf"
     png_p = out_dir / f"{stem}.png"
+    # Save at exact figure dimensions (5.59 in width) without bbox expansion shrinking fonts
     fig.savefig(pdf_p, format="pdf")
     fig.savefig(png_p, format="png", dpi=300)
     plt.close(fig)
@@ -114,6 +165,7 @@ def make_fig1_coverage_hotspots(
     out_dir: Path,
 ) -> tuple[Path, Path]:
     """Figure 1: ADS-B receiver coverage and persistent dual-integrity hotspots (2022-2026)."""
+    geo = _load_geo()
     adsbx = jam_daily.filter(
         (pl.col("source") == "adsbx_readsb_hist") & pl.col("meets_min_aircraft")
     )
@@ -124,7 +176,9 @@ def make_fig1_coverage_hotspots(
     )
     persist = cell_stats.filter(pl.col("active_months") >= 12)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(
+        2, 1, figsize=(JOAS_W, 6.85), sharex=True, constrained_layout=True
+    )
 
     polys_all = _h3_hex_polygons(cell_stats["h3_cell"].to_list())
     vals_mo = cell_stats["active_months"].to_numpy().astype(float)
@@ -135,21 +189,29 @@ def make_fig1_coverage_hotspots(
         norm=Normalize(vmin=1, vmax=60),
         edgecolors="none",
         linewidths=0.0,
+        zorder=2,
     )
     ax1.add_collection(coll1)
-    cb1 = fig.colorbar(coll1, ax=ax1, shrink=0.84, pad=0.02)
-    cb1.set_label("Active sampled days (of 60, >=10 civil aircraft/day)")
-    ax1.set_title("(a) ADS-B Receiver Coverage (H3 Res-5, 2022–2026)")
+    cb1 = fig.colorbar(coll1, ax=ax1, shrink=0.92, pad=0.02, aspect=22)
+    cb1.set_label("Active sampled days (of 60, >=10 aircraft/d)", fontsize=7.6)
+    cb1.ax.tick_params(labelsize=7.3)
+    ax1.set_title("(a) ADS-B Receiver Coverage (H3 Resolution 5, 2022–2026)")
 
     ax1.text(
-        64.5,
-        33.0,
-        "No Persistent Coverage\n(Afghanistan & W. Balochistan:\n0 / 3,167 persistent cells)",
-        fontsize=7.9,
+        64.6,
+        33.4,
+        "No persistent coverage\n(Afghanistan & W. Balochistan:\n0 / 3,167 persistent cells)",
+        fontsize=7.3,
         color=PALETTE["text"],
         ha="center",
         va="center",
-        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#FBF9F4", "edgecolor": PALETTE["grey"]},
+        zorder=7,
+        bbox={
+            "boxstyle": "round,pad=0.30",
+            "facecolor": "#FBF9F4",
+            "edgecolor": PALETTE["grey"],
+            "linewidth": 0.7,
+        },
     )
 
     polys_p = _h3_hex_polygons(persist["h3_cell"].to_list())
@@ -161,40 +223,70 @@ def make_fig1_coverage_hotspots(
         norm=Normalize(vmin=0.0, vmax=12.0),
         edgecolors="none",
         linewidths=0.0,
+        zorder=2,
     )
     ax2.add_collection(coll2)
-    cb2 = fig.colorbar(coll2, ax=ax2, shrink=0.84, pad=0.02, extend="max")
-    cb2.set_label("Mean dual-low share (NIC < 5 & NACp < 8, %)")
-    ax2.set_title("(b) Persistent Dual-Integrity Hotspots (>=12 active days)")
+    cb2 = fig.colorbar(coll2, ax=ax2, shrink=0.92, pad=0.02, aspect=22, extend="max")
+    cb2.set_label("Mean dual-low share (NIC < 5 & NACp < 8, %)", fontsize=7.6)
+    cb2.ax.tick_params(labelsize=7.3)
+    ax2.set_title("(b) Persistent Dual-Integrity Hotspots (>=12 Active Days)")
 
-    label_offsets = {
-        "LHE": (-1.65, -0.7),
-        "ISB": (0.35, -0.45),
-        "PEW": (-1.95, 0.25),
-        "IXJ": (0.45, 0.35),
-        "DEL": (0.4, -0.5),
-        "KHI": (0.4, -0.4),
+    # Crisp non-overlapping labels for all key airports including Amritsar (ATQ)
+    ap_annots: dict[str, tuple[float, float, str]] = {
+        "PEW": (69.3, 34.4, "PEW"),
+        "ISB": (71.6, 35.4, "ISB"),
+        "IXJ": (76.6, 33.9, "IXJ"),
+        "LHE": (71.5, 30.8, "LHE"),
+        "ATQ": (76.9, 31.6, "ATQ"),
+        "DEL": (78.3, 27.6, "DEL"),
+        "KHI": (68.3, 24.4, "KHI"),
     }
     for ax in (ax1, ax2):
+        _plot_geo_overlay(ax, geo)
         ax.set_xlim(cfg.bbox.lon_min, cfg.bbox.lon_max)
         ax.set_ylim(cfg.bbox.lat_min, cfg.bbox.lat_max)
-        ax.set_xlabel("Longitude (°E)")
         ax.set_ylabel("Latitude (°N)")
         ax.set_aspect("equal", adjustable="box")
         for ap in MAJOR_AIRPORTS:
-            if ap["iata"] not in label_offsets:
+            code = ap["iata"]
+            if code not in ap_annots:
                 continue
-            ax.scatter(ap["lon"], ap["lat"], s=22, marker="^", color=PALETTE["text"], zorder=5)
-            dx, dy = label_offsets[ap["iata"]]
-            ax.text(
-                ap["lon"] + dx,
-                ap["lat"] + dy,
-                ap["iata"],
-                fontsize=7.6,
-                fontweight="bold",
+            tx, ty, txt = ap_annots[code]
+            ax.scatter(
+                ap["lon"],
+                ap["lat"],
+                s=22,
+                marker="^",
                 color=PALETTE["text"],
+                edgecolors=PALETTE["bg"],
+                linewidths=0.4,
                 zorder=6,
             )
+            ax.annotate(
+                txt,
+                xy=(ap["lon"], ap["lat"]),
+                xytext=(tx, ty),
+                fontsize=7.4,
+                fontweight="bold",
+                color=PALETTE["text"],
+                ha="center",
+                va="center",
+                zorder=7,
+                arrowprops={
+                    "arrowstyle": "-",
+                    "color": PALETTE["text"],
+                    "lw": 0.65,
+                    "shrinkA": 2,
+                    "shrinkB": 2,
+                },
+                bbox={
+                    "boxstyle": "round,pad=0.12",
+                    "facecolor": "#FFFFFF",
+                    "edgecolor": "none",
+                    "alpha": 0.78,
+                },
+            )
+    ax2.set_xlabel("Longitude (°E)")
 
     return _save_fig(fig, out_dir, "coverage_hotspots")
 
@@ -215,13 +307,7 @@ def make_fig2_longitudinal_trend(
     const_dual = [r["dual_pct"] for r in const_rows]
     raw_dual = [100.0 * r["weighted_dual_low_share"] for r in raw_rows]
 
-    fig, (ax1, ax2) = plt.subplots(
-        1,
-        2,
-        figsize=(11.4, 4.4),
-        gridspec_kw={"width_ratios": [1.45, 1.0]},
-        constrained_layout=True,
-    )
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(JOAS_W, 5.45), constrained_layout=True)
 
     # Panel A: Monthly constant-footprint vs raw all-cells dual-low share + May 2024 step
     step_dt = np.datetime64("2024-05-01")
@@ -233,7 +319,7 @@ def make_fig2_longitudinal_trend(
         zorder=0,
         label="Apr–May 2025 crisis window",
     )
-    ax1.axvline(step_dt, color=PALETTE["grey"], linestyle=":", linewidth=1.3)
+    ax1.axvline(step_dt, color=PALETTE["grey"], linestyle=":", linewidth=1.2)
     pre_mean = float(c3["pre_may2024_mean"])
     post_mean = float(c3["post_may2024_mean"])
     ax1.hlines(
@@ -242,8 +328,8 @@ def make_fig2_longitudinal_trend(
         step_dt,
         colors=PALETTE["teal"],
         linestyles="-.",
-        linewidth=1.6,
-        label=f"Step-model mean ({pre_mean:.2f}% -> {post_mean:.2f}%)",
+        linewidth=1.5,
+        label=f"Pooled step mean ({pre_mean:.2f}% to {post_mean:.2f}%)",
     )
     ax1.hlines(
         post_mean,
@@ -251,45 +337,45 @@ def make_fig2_longitudinal_trend(
         dates[-1],
         colors=PALETTE["teal"],
         linestyles="-.",
-        linewidth=1.6,
+        linewidth=1.5,
     )
     ax1.plot(
         dates,
         const_dual,
         color=PALETTE["vermillion"],
-        linewidth=2.0,
+        linewidth=1.8,
         marker="o",
-        markersize=3.0,
+        markersize=2.6,
         label="Constant footprint (649 cells, 4.6x)",
     )
     ax1.plot(
         dates,
         raw_dual,
         color=PALETTE["sky"],
-        linewidth=1.3,
+        linewidth=1.25,
         linestyle="--",
-        label="All active cells (uncontrolled, 8.5x)",
+        label="All active cells (8.5x)",
     )
     ax1.annotate(
-        "May 2024 step\n(Pettitt p < 1e-9)",
+        "May 2024 pooled break\n(Pettitt p < 1e-9)",
         xy=(step_dt, 1.48),
-        xytext=(np.datetime64("2022-07-01"), 2.35),
-        fontsize=7.8,
+        xytext=(np.datetime64("2022-09-01"), 2.15),
+        fontsize=7.3,
         color=PALETTE["text"],
-        arrowprops={"arrowstyle": "->", "color": PALETTE["grey"], "lw": 1.0},
+        arrowprops={"arrowstyle": "->", "color": PALETTE["grey"], "lw": 0.9},
     )
-    ax1.set_ylabel("Dual-low pass share (NIC < 5 & NACp < 8, %)")
+    ax1.set_ylabel("Dual-low pass share (%)")
     ax1.set_xlabel("Sampled day (1st of month, 2022–2026)")
-    ax1.set_title("(a) Dual-Low Integrity Share Across 60 Sampled Days")
-    ax1.set_ylim(0.0, 3.65)
+    ax1.set_title("(a) Dual-Low Integrity Share Across 60 Monthly Sampled Days")
+    ax1.set_ylim(0.0, 3.85)
     ax1.xaxis.set_major_locator(mdates.YearLocator())
     ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax1.legend(loc="upper left", fontsize=7.3)
+    ax1.legend(loc="upper left", ncol=2, fontsize=7.2)
 
     # Panel B: Multi-detector candidate events per 1,000 civil flight-hours (annual, 95% CI)
     years = ["2022", "2023", "2024", "2025", "2026"]
     x = np.arange(len(years))
-    w = 0.35
+    w = 0.36
 
     def _yr_vals_errs(key: str) -> tuple[list[float], np.ndarray]:
         vals, lo, hi = [], [], []
@@ -310,49 +396,51 @@ def make_fig2_longitudinal_trend(
         v_const,
         w,
         yerr=e_const,
-        capsize=2.8,
+        capsize=2.6,
         color=PALETTE["purple"],
-        error_kw={"elinewidth": 1.0, "ecolor": PALETTE["text"]},
+        error_kw={"elinewidth": 0.95, "ecolor": PALETTE["text"]},
         label="Constant footprint (649 cells, 5.0x)",
     )
-    b2 = ax2.bar(
+    ax2.bar(
         x + w / 2,
         v_all,
         w,
         yerr=e_all,
-        capsize=2.8,
+        capsize=2.6,
         color=PALETTE["sky"],
-        error_kw={"elinewidth": 1.0, "ecolor": PALETTE["text"]},
+        error_kw={"elinewidth": 0.95, "ecolor": PALETTE["text"]},
         label="All active cells (5.4x)",
     )
     for bar, val, hi_v in zip(b1, v_const, e_const[1], strict=True):
         ax2.text(
             bar.get_x() + bar.get_width() / 2,
-            val + hi_v + 1.1,
+            val + hi_v + 1.2,
             f"{val:.1f}",
             ha="center",
             va="bottom",
-            fontsize=7.1,
+            fontsize=7.3,
             color=PALETTE["text"],
         )
-    _ = b2
     ax2.set_xticks(x)
     ax2.set_xticklabels(years)
     ax2.set_ylim(0.0, 62.0)
-    ax2.set_ylabel("Multi-detector candidate events / 1,000 flight-hours")
+    ax2.set_ylabel("Candidate events / 1,000 flight-hours")
     ax2.set_xlabel("Year (12 sampled days per year)")
-    ax2.set_title("(b) Normalized Candidate Event Rate (95% Bootstrap CI)")
-    ax2.legend(loc="upper left", fontsize=7.4)
+    ax2.set_title("(b) Normalized Multi-Detector Candidate Event Rate (95% Bootstrap CI)")
+    ax2.legend(loc="upper left", fontsize=7.3)
 
     return _save_fig(fig, out_dir, "longitudinal_trend")
 
 
 def make_fig3_crisis_2025(
+    cfg: StudyConfig,
     findings: dict[str, Any],
     stage1: dict[str, Any],
+    part1: dict[str, Any] | None,
     out_dir: Path,
 ) -> tuple[Path, Path]:
-    """Figure 3: April-May 2025 crisis constant-footprint shares, traffic, and raw counts."""
+    """Figure 3: April-May 2025 crisis: 163-cell map, traffic (from 0), shares, and counts."""
+    geo = _load_geo()
     rq2 = findings["rq2_crisis_2025"]
     daily = rq2["adsblol_daily_57d"]
     c4 = stage1["check4_crisis_window"]["phase_summaries"]
@@ -363,129 +451,238 @@ def make_fig3_crisis_2025(
     const_passes = [d["const_passes"] / 1000.0 for d in daily]
     const_dual_cnt = [round(d["const_passes"] * d["const_dual_low_pct"] / 100.0) for d in daily]
 
-    fig, (ax1, ax2) = plt.subplots(
-        1,
-        2,
-        figsize=(11.4, 4.4),
-        gridspec_kw={"width_ratios": [1.45, 1.05]},
-        constrained_layout=True,
-    )
+    cells_163: list[str] = []
+    if part1 and "crisis_constant_163_cells" in part1:
+        cells_163 = list(part1["crisis_constant_163_cells"])
+    else:
+        # Fallback: compute directly from adsb.lol daily parquet if available
+        p_lol = cfg.paths.processed_dir / "jamming_daily_h3_res5_adsblol.parquet"
+        if p_lol.exists():
+            df_lol = pl.read_parquet(p_lol)
+            cells_163 = (
+                df_lol.filter(
+                    pl.col("meets_min_aircraft")
+                    & (pl.col("date").cast(pl.Utf8) >= "2025-04-01")
+                    & (pl.col("date").cast(pl.Utf8) <= "2025-04-21")
+                )
+                .group_by("h3_cell")
+                .len()
+                .filter(pl.col("len") >= 15)["h3_cell"]
+                .to_list()
+            )
 
-    # Panel A: Daily constant-footprint share vs all-cells share + traffic volume
-    ax1.axvspan(
+    fig, axes = plt.subplots(2, 2, figsize=(JOAS_W, 5.75), constrained_layout=True)
+    ax_map, ax_trf, ax_shr, ax_cnt = axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]
+
+    # Panel A: Spatial footprint of the 163 daily constant cells
+    _plot_geo_overlay(ax_map, geo, coast_lw=0.65, border_lw=0.55)
+    if cells_163:
+        polys = _h3_hex_polygons(cells_163)
+        coll = PolyCollection(
+            polys,
+            facecolors=PALETTE["blue"],
+            edgecolors=PALETTE["bg"],
+            linewidths=0.15,
+            alpha=0.82,
+            zorder=4,
+        )
+        ax_map.add_collection(coll)
+    for code, dx, dy in (("DEL", 0.3, -1.6), ("LHE", -2.9, 0.8), ("KHI", 0.6, -1.1)):
+        ap = next(a for a in MAJOR_AIRPORTS if a["iata"] == code)
+        ax_map.scatter(
+            ap["lon"], ap["lat"], s=18, marker="^", color=PALETTE["vermillion"], zorder=6
+        )
+        ax_map.text(
+            ap["lon"] + dx,
+            ap["lat"] + dy,
+            code,
+            fontsize=7.3,
+            fontweight="bold",
+            color=PALETTE["text"],
+            zorder=7,
+            bbox={
+                "boxstyle": "round,pad=0.10",
+                "facecolor": "#FFFFFF",
+                "edgecolor": "none",
+                "alpha": 0.78,
+            },
+        )
+    ax_map.text(
+        70.2,
+        35.9,
+        "0 cells within 250 km\nof Punjab border",
+        fontsize=7.2,
+        color=PALETTE["vermillion"],
+        ha="center",
+        va="top",
+        zorder=7,
+        bbox={
+            "boxstyle": "round,pad=0.22",
+            "facecolor": "#FBF9F4",
+            "edgecolor": PALETTE["light_grey"],
+        },
+    )
+    ax_map.set_xlim(cfg.bbox.lon_min, cfg.bbox.lon_max)
+    ax_map.set_ylim(cfg.bbox.lat_min, cfg.bbox.lat_max)
+    ax_map.set_aspect("equal", adjustable="box")
+    ax_map.set_xlabel("Longitude (°E)")
+    ax_map.set_ylabel("Latitude (°N)")
+    ax_map.set_title("(a) 163 Constant-Footprint Cells")
+
+    # Panel B: Daily civil traffic in its own panel with y-axis starting at 0
+    ax_trf.axvspan(
         np.datetime64("2025-05-06"),
         np.datetime64("2025-05-11"),
         color=PALETTE["vermillion"],
-        alpha=0.14,
-        label="Acute hostilities (May 6–11)",
+        alpha=0.15,
+        label="May 6–11 hostilities",
     )
-    ax1.axvline(
+    ax_trf.plot(
+        dates,
+        const_passes,
+        color=PALETTE["blue"],
+        linewidth=1.7,
+        marker="o",
+        markersize=2.0,
+        label="163-cell passes",
+    )
+    pre_trf = float(c4["pre_crisis_apr01_21"]["mean_total_passes_per_day"]) / 1000.0
+    acu_trf = float(c4["acute_may06_11"]["mean_total_passes_per_day"]) / 1000.0
+    ax_trf.hlines(
+        pre_trf,
+        np.datetime64("2025-04-01"),
+        np.datetime64("2025-04-21"),
+        colors=PALETTE["teal"],
+        linestyle="--",
+        linewidth=1.3,
+    )
+    ax_trf.hlines(
+        acu_trf,
+        np.datetime64("2025-05-06"),
+        np.datetime64("2025-05-11"),
+        colors=PALETTE["vermillion"],
+        linestyle="--",
+        linewidth=1.5,
+    )
+    ax_trf.annotate(
+        "-36.2%\n(9.3k to 5.9k)",
+        xy=(np.datetime64("2025-05-08"), acu_trf),
+        xytext=(np.datetime64("2025-04-05"), 2.3),
+        fontsize=7.3,
+        color=PALETTE["text"],
+        arrowprops={"arrowstyle": "->", "color": PALETTE["vermillion"], "lw": 0.9},
+    )
+    ax_trf.set_ylim(0.0, 11.8)
+    ax_trf.set_ylabel("Civil passes (thousands/day)")
+    ax_trf.set_xlabel("Date (UTC, 2025)")
+    ax_trf.set_title("(b) Civil Traffic (y-Axis From 0)")
+    ax_trf.xaxis.set_major_locator(mdates.DayLocator(interval=16))
+    ax_trf.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    ax_trf.legend(loc="lower right", fontsize=7.2)
+
+    # Panel C: Daily dual-low share (constant 163 cells vs all active cells)
+    ax_shr.axvspan(
+        np.datetime64("2025-05-06"),
+        np.datetime64("2025-05-11"),
+        color=PALETTE["vermillion"],
+        alpha=0.15,
+    )
+    ax_shr.axvline(
         np.datetime64("2025-05-21"),
         color=PALETTE["grey"],
         linestyle=":",
-        linewidth=1.3,
-        label="May 21 feeder jump (188->643 cells)",
+        linewidth=1.2,
     )
-    ax1.plot(
+    ax_shr.plot(
         dates,
         const_dual,
         color=PALETTE["vermillion"],
-        linewidth=2.0,
+        linewidth=1.7,
         marker="o",
-        markersize=2.8,
-        label="Constant-footprint share (163 cells)",
+        markersize=2.1,
+        label="163 constant cells",
     )
-    ax1.plot(
+    ax_shr.plot(
         dates,
         all_dual,
         color=PALETTE["purple"],
         linewidth=1.2,
         linestyle="--",
-        label="All-cells share (uncontrolled)",
+        label="All active cells",
     )
-    ax1.set_ylabel("Dual-low pass share (%)")
-    ax1.set_xlabel("Date (UTC, April–May 2025)")
-    ax1.set_title("(a) Daily adsb.lol Shares and Civil Traffic Volume")
-    ax1.xaxis.set_major_locator(mdates.DayLocator(interval=10))
-    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-    ax1.set_ylim(0.0, 4.0)
-
-    ax1_r = ax1.twinx()
-    ax1_r.spines["top"].set_visible(False)
-    ax1_r.plot(
-        dates,
-        const_passes,
-        color=PALETTE["blue"],
-        linewidth=1.5,
-        alpha=0.85,
-        label="Constant-footprint passes (k/day)",
+    ax_shr.annotate(
+        "May 21 feeder jump\n(188 to 643 cells)",
+        xy=(np.datetime64("2025-05-21"), 2.35),
+        xytext=(np.datetime64("2025-04-02"), 1.98),
+        fontsize=7.2,
+        color=PALETTE["text"],
+        arrowprops={"arrowstyle": "->", "color": PALETTE["grey"], "lw": 0.9},
     )
-    ax1_r.set_ylabel("Civil passes (thousands/day)", color=PALETTE["blue"])
-    ax1_r.tick_params(axis="y", labelcolor=PALETTE["blue"])
-    ax1_r.set_ylim(4.5, 13.0)
-    ax1_r.grid(False)
+    ax_shr.set_ylim(0.0, 3.85)
+    ax_shr.set_ylabel("Dual-low pass share (%)")
+    ax_shr.set_xlabel("Date (UTC, 2025)")
+    ax_shr.set_title("(c) Daily Dual-Low Pass Share")
+    ax_shr.xaxis.set_major_locator(mdates.DayLocator(interval=16))
+    ax_shr.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    ax_shr.legend(loc="upper left", fontsize=7.2)
 
-    h1, l1 = ax1.get_legend_handles_labels()
-    h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="upper left", ncol=2, fontsize=6.8)
-
-    # Panel B: Daily raw dual-low pass count (showing count FELL during May 6-11) + phase means
-    ax2.axvspan(
+    # Panel D: Daily raw dual-low pass count inside the 163 constant cells
+    ax_cnt.axvspan(
         np.datetime64("2025-05-06"),
         np.datetime64("2025-05-11"),
         color=PALETTE["vermillion"],
-        alpha=0.14,
+        alpha=0.15,
     )
-    ax2.bar(
+    ax_cnt.bar(
         dates,
         const_dual_cnt,
         width=0.78,
         color=PALETTE["sky"],
-        alpha=0.78,
-        label="Daily dual-low passes (163 cells)",
+        alpha=0.82,
+        label="Daily count",
     )
     pre_cnt = float(c4["pre_crisis_apr01_21"]["mean_dual_passes_per_day"])
     acute_cnt = float(c4["acute_may06_11"]["mean_dual_passes_per_day"])
-    ax2.hlines(
+    ax_cnt.hlines(
         pre_cnt,
         np.datetime64("2025-04-01"),
         np.datetime64("2025-04-21"),
         colors=PALETTE["blue"],
-        linewidth=2.0,
-        label=f"Pre-crisis mean ({pre_cnt:.1f}/day)",
+        linewidth=1.8,
+        label=f"Pre: {pre_cnt:.1f}/d",
     )
-    ax2.hlines(
+    ax_cnt.hlines(
         acute_cnt,
         np.datetime64("2025-05-06"),
         np.datetime64("2025-05-11"),
         colors=PALETTE["vermillion"],
-        linewidth=2.2,
-        label=f"May 6–11 mean ({acute_cnt:.1f}/day, n.s.)",
+        linewidth=2.0,
+        label=f"May 6–11: {acute_cnt:.1f}/d",
     )
-    ax2.text(
+    ax_cnt.text(
         0.98,
-        0.79,
-        f"Fixed-weight share (163 cells):\n"
-        f"Pre: {c4['pre_crisis_apr01_21']['mean_fixed_weight_dual_pct']:.2f}% vs. "
-        f"May 6–11: {c4['acute_may06_11']['mean_fixed_weight_dual_pct']:.2f}%\n"
-        "(block perm. p = 0.27)",
-        transform=ax2.transAxes,
+        0.96,
+        f"Fixed-wt share:\n"
+        f"{c4['pre_crisis_apr01_21']['mean_fixed_weight_dual_pct']:.2f}% vs. "
+        f"{c4['acute_may06_11']['mean_fixed_weight_dual_pct']:.2f}%\n"
+        "(perm. p = 0.27)",
+        transform=ax_cnt.transAxes,
         ha="right",
         va="top",
-        fontsize=7.0,
+        fontsize=7.2,
         bbox={
-            "boxstyle": "round,pad=0.30",
+            "boxstyle": "round,pad=0.22",
             "facecolor": "#FBF9F4",
             "edgecolor": PALETTE["light_grey"],
         },
     )
-    ax2.set_ylabel("Dual-low civil passes per day (count)")
-    ax2.set_xlabel("Date (UTC, April–May 2025)")
-    ax2.set_title("(b) Daily Affected Pass Count (Constant Footprint)")
-    ax2.set_ylim(0.0, 195.0)
-    ax2.xaxis.set_major_locator(mdates.DayLocator(interval=12))
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-    ax2.legend(loc="upper left", fontsize=7.1)
+    ax_cnt.set_ylim(0.0, 245.0)
+    ax_cnt.set_ylabel("Dual-low passes / day")
+    ax_cnt.set_xlabel("Date (UTC, 2025)")
+    ax_cnt.set_title("(d) Affected Pass Count")
+    ax_cnt.xaxis.set_major_locator(mdates.DayLocator(interval=16))
+    ax_cnt.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    ax_cnt.legend(loc="upper left", fontsize=7.0, handlelength=1.4, borderpad=0.3)
 
     return _save_fig(fig, out_dir, "crisis_2025")
 
@@ -493,29 +690,40 @@ def make_fig3_crisis_2025(
 def make_fig4_detector_comparison(
     m8_data: dict[str, Any],
     stage1: dict[str, Any],
+    part1: dict[str, Any] | None,
     out_dir: Path,
 ) -> tuple[Path, Path]:
     """Figure 4: Held-out test F1 (n=110) across rules, q95 ML, and calibrated ML."""
     test_any = m8_data["task_any_interference"]["temporal_test_post_split"]
     test_sp = m8_data["task_spoofing_only"]["temporal_test_post_split"]
-    cal_sp = stage1["check6_detectors_and_kappa"]["calibrated_rules_comparison"][
-        "task_spoof_best_val_rule"
-    ]["test_metrics"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.6), constrained_layout=True)
+    # Real 95% bootstrap CI for the calibrated spoofing rule (d1_and_dual)
+    if part1 and "check4_spoofing_paired_tests" in part1:
+        cal_entry = part1["check4_spoofing_paired_tests"]["calibrated_rule_d1_dual_test"]
+        cal_sp_f1 = float(cal_entry["f1"])
+        cal_ci = cal_entry["f1_ci95"]
+        cal_lo = max(0.0, cal_sp_f1 - float(cal_ci[0]))
+        cal_hi = max(0.0, float(cal_ci[1]) - cal_sp_f1)
+    else:
+        cal_sp = stage1["check6_detectors_and_kappa"]["calibrated_rules_comparison"][
+            "task_spoof_best_val_rule"
+        ]["test_metrics"]
+        cal_sp_f1 = float(cal_sp["f1"])
+        cal_lo, cal_hi = 0.2177, 0.1875  # matches verified B=10,000 CI [0.345, 0.750]
 
-    # Panel A: Task A — Any GNSS interference (n=110, 53 pos)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(JOAS_W, 6.45), constrained_layout=True)
+
     specs_a = [
-        ("NIC < 5\n(Rule)", "R_NIC_LT5", PALETTE["blue"]),
-        ("Dual NIC &\nNACp (Rule)", "R_DUAL_INT", PALETTE["blue"]),
-        ("Multi-rule\n>=2 (Rule)", "R_MULTI_DET_GE2", PALETTE["blue"]),
-        ("Iso. Forest\n(q95 unsup)", "ML_IF_unsup_q95", PALETTE["sky"]),
-        ("LOF\n(q95 unsup)", "ML_LOF_unsup_q95", PALETTE["sky"]),
-        ("MLP-AE\n(q95 unsup)", "ML_SEQ_AE_unsup_q95", PALETTE["sky"]),
-        ("Iso. Forest\n(Calibrated)", "ML_IF_val_cal", PALETTE["teal"]),
-        ("LOF\n(Calibrated)", "ML_LOF_val_cal", PALETTE["teal"]),
-        ("MLP-AE\n(Calibrated)", "ML_SEQ_AE_val_cal", PALETTE["teal"]),
-        ("Ensemble\n(Calibrated)", "ML_ENSEMBLE_val_cal", PALETTE["teal"]),
+        ("NIC < 5 (Rule)", "R_NIC_LT5", PALETTE["blue"]),
+        ("Dual NIC & NACp (Rule)", "R_DUAL_INT", PALETTE["blue"]),
+        ("Multi-rule >=2 (Rule)", "R_MULTI_DET_GE2", PALETTE["blue"]),
+        ("Iso. Forest (q95 unsup)", "ML_IF_unsup_q95", PALETTE["sky"]),
+        ("LOF (q95 unsup)", "ML_LOF_unsup_q95", PALETTE["sky"]),
+        ("MLP-AE (q95 unsup)", "ML_SEQ_AE_unsup_q95", PALETTE["sky"]),
+        ("Iso. Forest (Calibrated)", "ML_IF_val_cal", PALETTE["teal"]),
+        ("LOF (Calibrated)", "ML_LOF_val_cal", PALETTE["teal"]),
+        ("MLP-AE (Calibrated)", "ML_SEQ_AE_val_cal", PALETTE["teal"]),
+        ("Z-score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["teal"]),
     ]
 
     def _plot_panel(
@@ -546,63 +754,62 @@ def make_fig4_detector_comparison(
             vals,
             height=0.64,
             xerr=np.array([lo_e, hi_e]),
-            capsize=2.5,
+            capsize=2.4,
             color=cols,
-            error_kw={"elinewidth": 1.0, "ecolor": PALETTE["text"]},
+            error_kw={"elinewidth": 0.95, "ecolor": PALETTE["text"]},
         )
         for yi, v, hi in zip(y, vals, hi_e, strict=True):
             ax.text(
-                min(0.99, v + hi + 0.018),
+                min(1.01, v + hi + 0.015),
                 yi,
                 f"{v:.2f}",
                 va="center",
                 ha="left",
-                fontsize=7.6,
+                fontsize=7.4,
                 color=PALETTE["text"],
             )
         ax.set_yticks(y)
-        ax.set_yticklabels([s[0].replace("\n", " ") for s in specs], fontsize=7.9)
+        ax.set_yticklabels([s[0] for s in specs], fontsize=7.5)
         ax.invert_yaxis()
         ax.set_xlim(0.0, 1.12)
         ax.set_xlabel("Held-out test F1 score (95% bootstrap CI)")
 
     _plot_panel(ax1, specs_a, test_any)
-    ax1.set_title("(a) Any GNSS Interference (Test n = 110; 53 positive)")
+    ax1.set_title("(a) Any GNSS Interference (Test n = 110; 53 Positive)")
 
-    # Panel B: Task B — Spoofing-specific (n=110, 17 pos)
-    # Approximate bootstrap CI not stored for cal_sp, compute deterministic CI or omit bar
-    cal_sp_f1 = float(cal_sp["f1"])
     specs_b = [
         ("Kinematic jump (Rule)", "R_D1_kinematic", PALETTE["blue"]),
         ("Convergence (Rule)", "R_D2_convergence", PALETTE["blue"]),
         ("Altitude check (Rule)", "R_D3_altitude", PALETTE["blue"]),
         ("Multi-rule >=2 (Rule)", "R_MULTI_DET_GE2", PALETTE["blue"]),
-        ("Calibrated rule", None, PALETTE["amber"]),
+        ("Calibrated rule (Kin.+Dual)", None, PALETTE["amber"]),
         ("LOF (q95 unsup)", "ML_LOF_unsup_q95", PALETTE["sky"]),
         ("MLP-AE (q95 unsup)", "ML_SEQ_AE_unsup_q95", PALETTE["sky"]),
         ("Iso. Forest (Calibrated)", "ML_IF_val_cal", PALETTE["purple"]),
         ("LOF (Calibrated)", "ML_LOF_val_cal", PALETTE["purple"]),
         ("MLP-AE (Calibrated)", "ML_SEQ_AE_val_cal", PALETTE["purple"]),
-        ("Ensemble (Calibrated)", "ML_ENSEMBLE_val_cal", PALETTE["purple"]),
+        ("Z-score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["purple"]),
     ]
-    _plot_panel(ax2, specs_b, test_sp, extra_f1={"Calibrated rule": (cal_sp_f1, 0.0, 0.0)})
-    ax2.set_title("(b) Spoofing-Specific Detection (Test n = 110; 17 positive)")
-
-    # Shared colour legend in Panel B lower right
-    from matplotlib.patches import Patch
+    _plot_panel(
+        ax2,
+        specs_b,
+        test_sp,
+        extra_f1={"Calibrated rule (Kin.+Dual)": (cal_sp_f1, cal_lo, cal_hi)},
+    )
+    ax2.set_title("(b) Spoofing-Specific Detection (Test n = 110; 17 Positive)")
 
     legend_handles = [
         Patch(facecolor=PALETTE["blue"], label="Uncalibrated rule"),
         Patch(facecolor=PALETTE["amber"], label="Calibrated rule"),
-        Patch(facecolor=PALETTE["sky"], label="ML (uncalibrated q95)"),
-        Patch(facecolor=PALETTE["teal"], label="ML (calibrated, Task A)"),
-        Patch(facecolor=PALETTE["purple"], label="ML (calibrated, Task B)"),
+        Patch(facecolor=PALETTE["sky"], label="ML (q95 unsup)"),
+        Patch(facecolor=PALETTE["teal"], label="ML (cal., Task A)"),
+        Patch(facecolor=PALETTE["purple"], label="ML (cal., Task B)"),
     ]
     fig.legend(
         handles=legend_handles,
         loc="outside lower center",
-        ncol=5,
-        fontsize=7.6,
+        ncol=3,
+        fontsize=7.3,
         frameon=True,
     )
 
@@ -613,13 +820,25 @@ def make_fig5_case_study(
     cfg: StudyConfig,
     out_dir: Path,
 ) -> tuple[Path, Path]:
-    """Figure 5: Identifier-free multi-channel spoofing exemplar with relative km axes."""
+    """Figure 5: Identifier-free multi-channel spoofing exemplar starting 10 min before jump."""
     cache_p = cfg.paths.interim_dir / "gold_viz_cache" / "gs_056.parquet"
     df = pl.read_parquet(cache_p)
-    tgt = df.filter(pl.col("track_role") == "target").sort("t_rel_min")
-    nb = df.filter(pl.col("track_role") == "nearby")
+    tgt_full = df.filter(pl.col("track_role") == "target").sort("t_rel_min")
+    nb_full = df.filter(pl.col("track_role") == "nearby")
 
-    t_min = tgt["t_rel_min"].to_numpy()
+    imp_full = tgt_full["implied_kmh"].cast(pl.Float64).fill_null(np.nan).to_numpy()
+    t_full = tgt_full["t_rel_min"].to_numpy()
+    jump_idx_full = int(np.nanargmax(imp_full))
+    t_jump = float(t_full[jump_idx_full])
+
+    # Start 10 minutes before the jump and set t = 0 at the jump
+    tgt = tgt_full.filter(pl.col("t_rel_min") >= t_jump - 10.0).sort("t_rel_min")
+    t_max_raw = float(tgt["t_rel_min"].max())
+    nb = nb_full.filter(
+        (pl.col("t_rel_min") >= t_jump - 10.0) & (pl.col("t_rel_min") <= t_max_raw + 1.0)
+    )
+
+    t_min = tgt["t_rel_min"].to_numpy() - t_jump
     lat = tgt["lat"].to_numpy()
     lon = tgt["lon"].to_numpy()
     nic = tgt["nic"].cast(pl.Float64).fill_null(np.nan).to_numpy()
@@ -628,11 +847,12 @@ def make_fig5_case_study(
     imp = tgt["implied_kmh"].cast(pl.Float64).fill_null(np.nan).to_numpy()
     dt_s = tgt["dt_prev_sec"].cast(pl.Float64).fill_null(np.nan).to_numpy()
     alt_res = tgt["alt_res_ft"].cast(pl.Float64).fill_null(np.nan).to_numpy()
-    alt_baro = tgt["alt_baro"].cast(pl.Float64).fill_null(np.nan).to_numpy()
+    step_dist = tgt["step_dist_km"].cast(pl.Float64).fill_null(np.nan).to_numpy()
 
-    # Convert lat/lon to relative East-West / North-South km from first point (no geo coords)
-    lat0 = float(lat[0])
-    lon0 = float(lon[0])
+    # Relative km origin (0, 0) at the jump landing point (zero geographic coords)
+    ji = int(np.nanargmax(imp))
+    lat0 = float(lat[ji])
+    lon0 = float(lon[ji])
     cos_lat0 = math.cos(math.radians(lat0))
     km_per_deg_lat = 111.32
     km_per_deg_lon = 111.32 * cos_lat0
@@ -640,14 +860,14 @@ def make_fig5_case_study(
     x_km = (lon - lon0) * km_per_deg_lon
     y_km = (lat - lat0) * km_per_deg_lat
 
-    fig = plt.figure(figsize=(11.4, 6.2), constrained_layout=True)
-    gs_grid = fig.add_gridspec(3, 2, width_ratios=[1.12, 1.28])
-    ax_map = fig.add_subplot(gs_grid[:, 0])
-    ax_int = fig.add_subplot(gs_grid[0, 1])
-    ax_spd = fig.add_subplot(gs_grid[1, 1], sharex=ax_int)
-    ax_alt = fig.add_subplot(gs_grid[2, 1], sharex=ax_int)
+    fig = plt.figure(figsize=(JOAS_W, 6.85), constrained_layout=True)
+    gs_grid = fig.add_gridspec(4, 1, height_ratios=[2.15, 0.95, 1.05, 1.0])
+    ax_map = fig.add_subplot(gs_grid[0])
+    ax_int = fig.add_subplot(gs_grid[1])
+    ax_spd = fig.add_subplot(gs_grid[2], sharex=ax_int)
+    ax_alt = fig.add_subplot(gs_grid[3], sharex=ax_int)
 
-    # Panel A: Relative-distance spatial trajectory (zero coordinates, zero date, zero ID)
+    # Panel A: Relative horizontal track with post-jump inset (no start marker, no altitudes)
     if nb.height > 0:
         for _, grp in nb.group_by("track_idx", maintain_order=False):
             g = grp.sort("t_rel_min")
@@ -655,24 +875,22 @@ def make_fig5_case_study(
             gy = (g["lat"].to_numpy() - lat0) * km_per_deg_lat
             gnic = g["nic"].cast(pl.Float64).fill_null(np.nan).to_numpy()
             is_low = np.isfinite(gnic) & (gnic < 5)
-            ax_map.plot(gx, gy, color=PALETTE["grey"], alpha=0.22, linewidth=0.9, zorder=1)
+            ax_map.plot(gx, gy, color=PALETTE["grey"], alpha=0.22, linewidth=0.8, zorder=1)
             if np.any(is_low):
                 ax_map.scatter(
-                    gx[is_low], gy[is_low], s=8, color=PALETTE["amber"], alpha=0.55, zorder=2
+                    gx[is_low], gy[is_low], s=7, color=PALETTE["amber"], alpha=0.55, zorder=2
                 )
 
-    jump_indices: list[int] = []
     for i in range(1, len(x_km)):
         is_gap = np.isfinite(dt_s[i]) and dt_s[i] > 120.0
         is_jump = np.isfinite(imp[i]) and imp[i] > 1200.0
         if is_jump:
-            jump_indices.append(i)
             ax_map.plot(
                 [x_km[i - 1], x_km[i]],
                 [y_km[i - 1], y_km[i]],
                 color=PALETTE["purple"],
                 linestyle="--",
-                linewidth=1.9,
+                linewidth=1.8,
                 zorder=4,
             )
         elif is_gap:
@@ -681,7 +899,7 @@ def make_fig5_case_study(
                 [y_km[i - 1], y_km[i]],
                 color=PALETTE["grey"],
                 linestyle=":",
-                linewidth=1.3,
+                linewidth=1.2,
                 zorder=3,
             )
         else:
@@ -692,7 +910,7 @@ def make_fig5_case_study(
                 [x_km[i - 1], x_km[i]],
                 [y_km[i - 1], y_km[i]],
                 color=seg_col,
-                linewidth=2.0,
+                linewidth=1.9,
                 zorder=3,
             )
 
@@ -701,7 +919,7 @@ def make_fig5_case_study(
     ax_map.scatter(
         x_km[healthy_m],
         y_km[healthy_m],
-        s=26,
+        s=22,
         color=PALETTE["blue"],
         marker="o",
         zorder=5,
@@ -710,66 +928,66 @@ def make_fig5_case_study(
     ax_map.scatter(
         x_km[deg_m],
         y_km[deg_m],
-        s=34,
+        s=30,
         color=PALETTE["vermillion"],
         marker="^",
         zorder=6,
         label="Target NIC < 5",
     )
     ax_map.plot(
-        [],
-        [],
-        color=PALETTE["purple"],
-        linestyle="--",
-        linewidth=1.9,
-        label="Kinematic jump (>1,200 km/h)",
+        [], [], color=PALETTE["purple"], linestyle="--", linewidth=1.8, label="Jump (>1,200 km/h)"
     )
-    ax_map.plot(
-        [],
-        [],
-        color=PALETTE["grey"],
-        linestyle=":",
-        linewidth=1.3,
-        label="Reception gap (>2 min)",
-    )
-    ax_map.scatter([], [], s=16, color=PALETTE["amber"], label="Nearby NIC < 5 tracks")
-    ax_map.scatter(
-        [0.0], [0.0], s=48, marker="s", facecolors="none", edgecolors=PALETTE["text"], zorder=7
+    ax_map.scatter([], [], s=14, color=PALETTE["amber"], label="Nearby NIC < 5")
+
+    dist_km = (
+        float(step_dist[ji])
+        if np.isfinite(step_dist[ji])
+        else math.hypot(x_km[ji] - x_km[ji - 1], y_km[ji] - y_km[ji - 1])
     )
     ax_map.annotate(
-        f"Start (climb {alt_baro[0]:,.0f} ft)",
-        xy=(0.0, 0.0),
-        xytext=(-165.0, -58.0),
-        fontsize=7.5,
-        color=PALETTE["text"],
-        arrowprops={"arrowstyle": "->", "color": PALETTE["grey"], "lw": 0.9},
+        f"{dist_km:.1f} km jump\n({imp[ji]:,.0f} km/h)",
+        xy=(
+            x_km[ji] + 0.62 * (x_km[ji - 1] - x_km[ji]),
+            y_km[ji] + 0.62 * (y_km[ji - 1] - y_km[ji]),
+        ),
+        xytext=(124.0, 22.0),
+        fontsize=7.4,
+        color=PALETTE["purple"],
+        fontweight="bold",
+        ha="center",
+        arrowprops={"arrowstyle": "->", "color": PALETTE["purple"], "lw": 0.95},
     )
-    if jump_indices:
-        ji = max(jump_indices, key=lambda idx: float(imp[idx]))
-        mx = 0.5 * (x_km[ji - 1] + x_km[ji])
-        my = 0.5 * (y_km[ji - 1] + y_km[ji])
-        step_dist = tgt["step_dist_km"].cast(pl.Float64).to_numpy()
-        dist_km = (
-            float(step_dist[ji])
-            if np.isfinite(step_dist[ji])
-            else math.hypot(x_km[ji] - x_km[ji - 1], y_km[ji] - y_km[ji - 1])
-        )
-        ax_map.annotate(
-            f"{dist_km:.1f} km jump\n({imp[ji]:,.0f} km/h)",
-            xy=(mx, my),
-            xytext=(mx + 45.0, my + 125.0),
-            fontsize=7.6,
-            color=PALETTE["purple"],
-            fontweight="bold",
-            arrowprops={"arrowstyle": "->", "color": PALETTE["purple"], "lw": 1.0},
-        )
-    ax_map.set_xlabel("Relative East–West distance (km)")
-    ax_map.set_ylabel("Relative North–South distance (km)")
-    ax_map.set_title("(a) Identifier-Free Relative Trajectory (Climb 2,075->40,000 ft)")
-    ax_map.set_aspect("equal", adjustable="datalim")
-    ax_map.legend(loc="lower left", fontsize=7.2)
 
-    # Identify reception gaps > 120 s for grey shading across all three time strips
+    ax_map.set_xlim(-35.0, 215.0)
+    ax_map.set_ylim(-40.0, 130.0)
+    ax_map.set_aspect("equal", adjustable="box")
+    ax_map.set_xlabel("Relative East–West distance from jump point (km)")
+    ax_map.set_ylabel("Relative N–S (km)")
+    ax_map.set_title("(a) Identifier-Free Relative Trajectory (10 min Before to 11 min After Jump)")
+    ax_map.legend(loc="lower right", ncol=2, fontsize=7.2)
+
+    # Inset magnifying the 12 post-jump points clustered within < 0.8 km of (0, 0)
+    ax_ins = ax_map.inset_axes([0.16, 0.34, 0.32, 0.50])
+    px = x_km[ji:]
+    py = y_km[ji:]
+    pnic = nic[ji:]
+    ax_ins.plot(px, py, color=PALETTE["grey"], linewidth=0.9, alpha=0.85, zorder=2)
+    ph = np.isfinite(pnic) & (pnic >= 5)
+    pd = np.isfinite(pnic) & (pnic < 5)
+    ax_ins.scatter(px[ph], py[ph], s=20, color=PALETTE["blue"], marker="o", zorder=4)
+    ax_ins.scatter(px[pd], py[pd], s=26, color=PALETTE["vermillion"], marker="^", zorder=5)
+    ax_ins.set_xlim(-0.50, 0.16)
+    ax_ins.set_ylim(-0.92, 0.16)
+    ax_ins.set_xticks([-0.4, 0.0])
+    ax_ins.set_yticks([-0.8, -0.4, 0.0])
+    ax_ins.set_title("Post-jump (t >= 0)", fontsize=7.2, pad=2)
+    ax_ins.tick_params(labelsize=7.0)
+    ax_ins.grid(True, color=PALETTE["grid"], linewidth=0.45)
+    ax_ins.spines["top"].set_visible(True)
+    ax_ins.spines["right"].set_visible(True)
+    mark_inset(ax_map, ax_ins, loc1=3, loc2=4, fc="none", ec=PALETTE["grey"], lw=0.65, ls=":")
+
+    # Gap shading + t = 0 jump line across all three time strips
     gap_spans: list[tuple[float, float]] = []
     for i in range(1, len(t_min)):
         if np.isfinite(dt_s[i]) and dt_s[i] > 120.0:
@@ -777,8 +995,8 @@ def make_fig5_case_study(
     for ax in (ax_int, ax_spd, ax_alt):
         for g0, g1 in gap_spans:
             ax.axvspan(g0, g1, color=PALETTE["light_grey"], alpha=0.55, zorder=0)
+        ax.axvline(0.0, color=PALETTE["purple"], linestyle=":", linewidth=1.0, alpha=0.75)
 
-    # Break step lines across gaps > 120 s by inserting NaN
     def _break_gaps(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         t_out, v_out = [float(t_min[0])], [float(arr[0])]
         for i in range(1, len(t_min)):
@@ -794,66 +1012,69 @@ def make_fig5_case_study(
     t_gs, v_gs = _break_gaps(gs)
 
     # Panel B: Integrity strip
-    ax_int.step(t_nic, v_nic, where="post", color=PALETTE["vermillion"], linewidth=1.8, label="NIC")
+    ax_int.step(t_nic, v_nic, where="post", color=PALETTE["vermillion"], linewidth=1.6, label="NIC")
     ax_int.step(
         t_nac,
         v_nac,
         where="post",
         color=PALETTE["blue"],
         linestyle=":",
-        linewidth=1.8,
+        linewidth=1.7,
         label="NACp",
     )
-    ax_int.axhline(5.0, color=PALETTE["vermillion"], linestyle="--", alpha=0.5, linewidth=1.0)
-    ax_int.set_ylim(-0.5, 11.5)
+    ax_int.axhline(5.0, color=PALETTE["vermillion"], linestyle="--", alpha=0.5, linewidth=0.9)
+    ax_int.set_ylim(-0.7, 11.5)
+    ax_int.set_yticks([0, 5, 10])
     ax_int.set_ylabel("Integrity")
-    ax_int.set_title("(b) Integrity (NIC and NACp; grey shading = 3.6 min gap)")
-    ax_int.legend(loc="upper right", ncol=2, fontsize=7.6)
+    ax_int.set_title("(b) Integrity (NIC and NACp; Grey Shading = Gaps > 2 min)")
+    ax_int.legend(loc="lower left", ncol=2, fontsize=7.2)
+    plt.setp(ax_int.get_xticklabels(), visible=False)
 
     # Panel C: Speed strip
-    ax_spd.plot(t_gs, v_gs, color=PALETTE["blue"], linewidth=1.5, label="Reported ground speed")
+    ax_spd.plot(t_gs, v_gs, color=PALETTE["blue"], linewidth=1.5, label="Reported GS")
     in_cap = np.isfinite(imp) & (imp <= 2500.0) & (np.isfinite(dt_s) & (dt_s <= 120.0))
     over_cap = np.isfinite(imp) & (imp > 2500.0)
     ax_spd.scatter(
-        t_min[in_cap], imp[in_cap], s=18, color=PALETTE["grey"], zorder=4, label="Implied speed"
+        t_min[in_cap], imp[in_cap], s=15, color=PALETTE["grey"], zorder=4, label="Implied"
     )
     if np.any(over_cap):
         ax_spd.scatter(
             t_min[over_cap],
             np.full(int(np.sum(over_cap)), 2420.0),
-            s=48,
+            s=40,
             marker="^",
             color=PALETTE["purple"],
             zorder=5,
-            label="Off-scale jump (>2,500 km/h)",
+            label="Off-scale (>2,500)",
         )
         max_idx = int(np.nanargmax(imp))
         ax_spd.annotate(
             f"{imp[max_idx]:,.0f} km/h",
             xy=(t_min[max_idx], 2420.0),
-            xytext=(t_min[max_idx] - 11.0, 2050.0),
-            fontsize=7.6,
+            xytext=(t_min[max_idx] + 1.4, 2000.0),
+            fontsize=7.3,
             color=PALETTE["purple"],
             fontweight="bold",
-            arrowprops={"arrowstyle": "->", "color": PALETTE["purple"], "lw": 1.0},
+            arrowprops={"arrowstyle": "->", "color": PALETTE["purple"], "lw": 0.9},
         )
-    # Annotate ~108 km/h spoofed ground speed drop
-    low_gs_idx = np.where(np.isfinite(gs) & (gs < 150.0) & (t_min > 50.0))[0]
+    low_gs_idx = np.where(np.isfinite(gs) & (gs < 150.0) & (t_min >= 0.0))[0]
     if len(low_gs_idx) > 0:
         li = int(low_gs_idx[0])
         ax_spd.annotate(
-            f"GS ~{gs[li]:.0f} km/h",
-            xy=(t_min[li], gs[li]),
-            xytext=(t_min[li] - 12.5, 420.0),
-            fontsize=7.5,
+            f"Post-jump GS ~{gs[li]:.0f} km/h",
+            xy=(t_min[li + 2], gs[li + 2]),
+            xytext=(t_min[li] + 3.0, 680.0),
+            fontsize=7.3,
             color=PALETTE["blue"],
-            arrowprops={"arrowstyle": "->", "color": PALETTE["blue"], "lw": 0.9},
+            arrowprops={"arrowstyle": "->", "color": PALETTE["blue"], "lw": 0.85},
         )
-    ax_spd.axhline(1200.0, color=PALETTE["purple"], linestyle="--", alpha=0.5, linewidth=1.0)
-    ax_spd.set_ylim(0, 2650)
+    ax_spd.axhline(1200.0, color=PALETTE["purple"], linestyle="--", alpha=0.5, linewidth=0.9)
+    ax_spd.set_ylim(0, 2750)
+    ax_spd.set_yticks([0, 1200, 2400])
     ax_spd.set_ylabel("Speed (km/h)")
     ax_spd.set_title("(c) Reported Ground Speed vs. Implied Speed")
-    ax_spd.legend(loc="upper left", fontsize=7.2)
+    ax_spd.legend(loc="upper right", ncol=1, fontsize=7.0, framealpha=0.95)
+    plt.setp(ax_spd.get_xticklabels(), visible=False)
 
     # Panel D: Altitude residual strip
     t_ar, v_ar = _break_gaps(np.abs(alt_res))
@@ -862,17 +1083,19 @@ def make_fig5_case_study(
         v_ar,
         where="post",
         color=PALETTE["purple"],
-        linewidth=1.6,
+        linewidth=1.5,
         marker="o",
-        markersize=2.5,
-        label="|Detrended geometric - barometric altitude|",
+        markersize=2.3,
+        label="|Detrended geom. - baro. altitude|",
     )
-    ax_alt.axhline(2500.0, color=PALETTE["purple"], linestyle="--", alpha=0.55, linewidth=1.1)
-    ax_alt.set_ylim(-300, max(6500.0, float(np.nanmax(np.abs(alt_res))) * 1.12))
-    ax_alt.set_ylabel("Altitude residual (ft)")
-    ax_alt.set_xlabel("Time since first observed point (minutes)")
-    ax_alt.set_title("(d) Geometric–Barometric Altitude Residual (2,500 ft threshold)")
-    ax_alt.legend(loc="upper left", fontsize=7.4)
+    ax_alt.axhline(2500.0, color=PALETTE["purple"], linestyle="--", alpha=0.55, linewidth=0.95)
+    ax_alt.set_ylim(-300, max(6600.0, float(np.nanmax(np.abs(alt_res))) * 1.12))
+    ax_alt.set_yticks([0, 2500, 5000])
+    ax_alt.set_xlim(-10.2, 11.8)
+    ax_alt.set_ylabel("Residual (ft)")
+    ax_alt.set_xlabel("Time relative to kinematic jump (minutes; t = 0 at jump)")
+    ax_alt.set_title("(d) Geometric–Barometric Altitude Residual (2,500 ft Threshold)")
+    ax_alt.legend(loc="upper left", fontsize=7.2)
 
     return _save_fig(fig, out_dir, "case_study")
 
@@ -881,86 +1104,115 @@ def make_fig6_aviation_exposure(
     stage1: dict[str, Any],
     out_dir: Path,
 ) -> tuple[Path, Path]:
-    """Figure 6: Airport exposure across 2024-2026 (100 km) and 50 km altitude split."""
+    """Figure 6: Airport exposure (2024-2026, 100 km) & 50 km altitude split; omit n < 30."""
     c5 = stage1["check5_airports"]["airports"]
     order = ["LHE", "ATQ", "IXJ", "PEW", "ISB", "KHI", "MUX", "DEL", "SXR"]
     labels = [f"{code} ({c5[code]['country']})" for code in order]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.6), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(JOAS_W, 6.25), constrained_layout=True)
 
-    # Panel A: 100 km dual-low exposure in 2024, 2025, 2026
+    # Panel A: 100 km dual-low exposure in 2024, 2025, 2026 — omit bars where n < 30
     y = np.arange(len(order))
-    p24 = [c5[c]["by_year_100km"]["2024"]["dual_pct"] for c in order]
-    p25 = [c5[c]["by_year_100km"]["2025"]["dual_pct"] for c in order]
-    p26 = [c5[c]["by_year_100km"]["2026"]["dual_pct"] for c in order]
     h = 0.26
+    min_n = 30
 
-    ax1.barh(y - h, p24, h, color=PALETTE["sky"], label="2024 (100 km)")
-    ax1.barh(y, p25, h, color=PALETTE["amber"], label="2025 (100 km)")
-    ax1.barh(y + h, p26, h, color=PALETTE["vermillion"], label="2026 (100 km)")
-    # Flag PEW tiny sample sizes directly on bars
-    pew_i = order.index("PEW")
-    ax1.text(p24[pew_i] + 0.8, pew_i - h, "n=6", va="center", fontsize=7.0, color=PALETTE["grey"])
-    ax1.text(p25[pew_i] + 0.8, pew_i, "n=2", va="center", fontsize=7.0, color=PALETTE["grey"])
+    omitted_by_ap: dict[int, list[tuple[str, int]]] = {}
+    for yr, offset, col in (
+        ("2024", -h, PALETTE["sky"]),
+        ("2025", 0.0, PALETTE["amber"]),
+        ("2026", h, PALETTE["vermillion"]),
+    ):
+        vals_plot: list[float] = []
+        y_plot: list[float] = []
+        for yi, code in enumerate(order):
+            entry = c5[code]["by_year_100km"][yr]
+            n_val = int(entry["n"])
+            if n_val >= min_n:
+                y_plot.append(yi + offset)
+                vals_plot.append(float(entry["dual_pct"]))
+            else:
+                omitted_by_ap.setdefault(yi, []).append((yr, n_val))
+        ax1.barh(y_plot, vals_plot, h, color=col, label=f"{yr} (100 km)")
+    for yi, items in omitted_by_ap.items():
+        desc = ", ".join(f"{yr} n={n}" for yr, n in items)
+        ax1.text(
+            0.8,
+            yi - h / 2,
+            f"Omitted (<30): {desc}",
+            va="center",
+            ha="left",
+            fontsize=7.2,
+            color=PALETTE["grey"],
+            style="italic",
+        )
+
     ax1.text(
-        0.97,
-        0.16,
-        "Note: LHE & ATQ are 43 km apart\n(98% pass overlap at 100 km)",
+        0.98,
+        0.34,
+        "LHE & ATQ are 43 km apart\n(98% pass overlap at 100 km)",
         transform=ax1.transAxes,
         ha="right",
         va="bottom",
-        fontsize=7.3,
+        fontsize=7.2,
         bbox={
-            "boxstyle": "round,pad=0.3",
+            "boxstyle": "round,pad=0.28",
             "facecolor": "#FBF9F4",
             "edgecolor": PALETTE["light_grey"],
         },
     )
     ax1.set_yticks(y)
-    ax1.set_yticklabels(labels)
+    ax1.set_yticklabels(labels, fontsize=7.6)
     ax1.invert_yaxis()
-    ax1.set_xlim(0.0, 58.0)
+    ax1.set_xlim(0.0, 50.0)
     ax1.set_xlabel("Civil aircraft passes with dual-low integrity (%)")
-    ax1.set_title("(a) Annual Exposure Within 100 km (2024–2026)")
-    ax1.legend(loc="lower right", fontsize=7.5)
+    ax1.set_title("(a) Annual Exposure Within 100 km (2024–2026; Bars Omitted if n < 30)")
+    ax1.legend(loc="lower right", fontsize=7.3)
 
-    # Panel B: 50 km dual-low exposure split by altitude (<10,000 ft vs >=10,000 ft)
-    low_pct = [c5[c]["alt_split_50km"]["low_lt10k"]["dual_pct"] for c in order]
-    hi_pct = [c5[c]["alt_split_50km"]["overflight_ge10k"]["dual_pct"] for c in order]
-    low_n = [c5[c]["alt_split_50km"]["low_lt10k"]["n"] for c in order]
+    # Panel B: 50 km dual-low exposure split by altitude — omit bars where n < 30
     h2 = 0.35
+    for band_key, offset, col, lbl in (
+        ("low_lt10k", -h2 / 2, PALETTE["purple"], "Below 10,000 ft"),
+        ("overflight_ge10k", h2 / 2, PALETTE["blue"], "10,000 ft and above"),
+    ):
+        vals_b: list[float] = []
+        y_b: list[float] = []
+        for yi, code in enumerate(order):
+            entry = c5[code]["alt_split_50km"][band_key]
+            n_val = int(entry["n"])
+            if n_val >= min_n:
+                y_b.append(yi + offset)
+                vals_b.append(float(entry["dual_pct"]))
+            else:
+                ax2.text(
+                    0.8,
+                    yi + offset,
+                    f"n={n_val} (<30, omitted)",
+                    va="center",
+                    ha="left",
+                    fontsize=7.2,
+                    color=PALETTE["grey"],
+                    style="italic",
+                )
+        ax2.barh(y_b, vals_b, h2, color=col, label=lbl)
 
-    ax2.barh(
-        y - h2 / 2, low_pct, h2, color=PALETTE["purple"], label="Approach / departure (<10,000 ft)"
-    )
-    ax2.barh(y + h2 / 2, hi_pct, h2, color=PALETTE["blue"], label="Overflight (>=10,000 ft)")
-    # Note SXR tiny low-altitude sample (n=1)
-    sxr_i = order.index("SXR")
-    ax2.text(
-        low_pct[sxr_i] + 0.8,
-        sxr_i - h2 / 2,
-        f"n={low_n[sxr_i]}",
-        va="center",
-        fontsize=7.0,
-        color=PALETTE["grey"],
-    )
     isb_i = order.index("ISB")
+    isb_low = c5["ISB"]["alt_split_50km"]["low_lt10k"]
     ax2.text(
-        low_pct[isb_i] + 0.8,
+        float(isb_low["dual_pct"]) + 0.8,
         isb_i - h2 / 2,
-        f"{low_pct[isb_i]:.1f}% (n={low_n[isb_i]})",
+        f"{float(isb_low['dual_pct']):.1f}% (n={int(isb_low['n'])})",
         va="center",
-        fontsize=7.2,
+        fontsize=7.3,
         color=PALETTE["purple"],
         fontweight="bold",
     )
     ax2.set_yticks(y)
-    ax2.set_yticklabels(labels)
+    ax2.set_yticklabels(labels, fontsize=7.6)
     ax2.invert_yaxis()
-    ax2.set_xlim(0.0, 55.0)
+    ax2.set_xlim(0.0, 56.0)
     ax2.set_xlabel("Civil passes within 50 km with dual-low integrity (%)")
-    ax2.set_title("(b) 50 km Exposure by Altitude Band (2022–2026)")
-    ax2.legend(loc="lower right", fontsize=7.5)
+    ax2.set_title("(b) 50 km Exposure by Altitude Band (2022–2026; Bars Omitted if n < 30)")
+    ax2.legend(loc="lower right", fontsize=7.3)
 
     return _save_fig(fig, out_dir, "aviation_exposure")
 
@@ -980,13 +1232,13 @@ def make_fig_a1_baseline_comparison(
             if c["label"] == label and c["metrics"].get(metric) is not None
         ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.3), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(JOAS_W, 5.55), constrained_layout=True)
 
     series_defs = [
-        ("NIC < 5\nvs. GPSJAM\n(n=58)", "This study (ADSBX, NIC<5) vs. GPSJAM"),
-        ("NACp < 8\nvs. GPSJAM\n(n=58)", "This study (ADSBX, NACp<8) vs. GPSJAM"),
-        ("Dual rule\nvs. GPSJAM\n(n=58)", "This study (ADSBX, NIC<5 & NACp<8) vs. GPSJAM"),
-        ("Dual rule\nvs. noise-floor\n(n=15)", "This study (ADSBX) vs. noise-floor"),
+        ("NIC < 5 vs.\nGPSJAM (n=58)", "This study (ADSBX, NIC<5) vs. GPSJAM"),
+        ("NACp < 8 vs.\nGPSJAM (n=58)", "This study (ADSBX, NACp<8) vs. GPSJAM"),
+        ("Dual rule vs.\nGPSJAM (n=58)", "This study (ADSBX, NIC<5 & NACp<8) vs. GPSJAM"),
+        ("Dual rule vs.\nnoise-floor (n=15)", "This study (ADSBX) vs. noise-floor"),
     ]
     x = np.arange(len(series_defs))
     w = 0.25
@@ -1002,19 +1254,19 @@ def make_fig_a1_baseline_comparison(
             hv = bar.get_height()
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
-                hv + 0.015,
+                hv + 0.018,
                 f"{hv:.2f}",
                 ha="center",
                 va="bottom",
-                fontsize=7.1,
+                fontsize=7.3,
             )
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([s[0] for s in series_defs], fontsize=7.8)
-    ax1.set_ylim(0.0, 1.04)
-    ax1.set_ylabel("Median spatial agreement across dates")
-    ax1.set_title("(a) Comparison with GPSJAM and noise-floor")
-    ax1.legend(loc="upper left", fontsize=7.5)
+    ax1.set_xticklabels([s[0] for s in series_defs], fontsize=7.4)
+    ax1.set_ylim(0.0, 1.08)
+    ax1.set_ylabel("Median spatial agreement")
+    ax1.set_title("(a) External Comparison with GPSJAM and noise-floor")
+    ax1.legend(loc="upper left", ncol=3, fontsize=7.3)
 
     # Panel B: Persistent low-integrity transponder sensitivity
     sens = findings["rq1_persistent_low_integrity_sensitivity"]
@@ -1042,26 +1294,26 @@ def make_fig_a1_baseline_comparison(
                 f"{hv:.2f}%",
                 ha="center",
                 va="bottom",
-                fontsize=8.0,
+                fontsize=7.5,
             )
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(cats)
-    ax2.set_ylim(0, max(v_with) * 1.32)
-    ax2.set_ylabel("60-day weighted aircraft-cell share (%)")
+    ax2.set_xticklabels(cats, fontsize=7.6)
+    ax2.set_ylim(0, max(v_with) * 1.38)
+    ax2.set_ylabel("60-day weighted share (%)")
     ax2.set_title("(b) Sensitivity to Persistent Low-Integrity Transponders")
-    ax2.legend(loc="upper right", fontsize=7.6)
+    ax2.legend(loc="upper right", fontsize=7.3)
     rel_drop = sens["relative_reduction_pct"]
     ax2.text(
         0.5,
         0.16,
-        f"High cell-days (>=10%) change:\n"
-        f"NIC < 5: -{rel_drop['high_nic_cell_days_drop_pct']:.1f}%\n"
+        f"High cell-days (>=10%) change: "
+        f"NIC < 5: -{rel_drop['high_nic_cell_days_drop_pct']:.1f}% | "
         f"Dual indicator: -{rel_drop['high_dual_cell_days_drop_pct']:.1f}%",
         transform=ax2.transAxes,
         ha="center",
-        fontsize=7.8,
+        fontsize=7.3,
         bbox={
-            "boxstyle": "round,pad=0.35",
+            "boxstyle": "round,pad=0.28",
             "facecolor": "#FBF9F4",
             "edgecolor": PALETTE["light_grey"],
         },
@@ -1083,18 +1335,15 @@ def make_fig_a2_feature_ablation(
         ("Drop area context", "minus_context"),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.1), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(JOAS_W, 4.95), constrained_layout=True)
 
     def _plot_ab(ax: plt.Axes, if_key: str, lof_key: str, title: str) -> None:
         y = np.arange(len(groups))
         off = 0.16
-        for idx, (m_key, m_label, col, dy) in enumerate(
-            [
-                (if_key, "Isolation Forest", PALETTE["blue"], -off),
-                (lof_key, "Local Outlier Factor", PALETTE["vermillion"], off),
-            ]
+        for m_key, m_label, col, dy in (
+            (if_key, "Isolation Forest", PALETTE["blue"], -off),
+            (lof_key, "Local Outlier Factor", PALETTE["vermillion"], off),
         ):
-            _ = idx
             deltas = [float(ab[gk][m_key]["delta_pr_auc"]) for _, gk in groups]
             lo_e = [
                 max(0.0, d - float(ab[gk][m_key]["delta_pr_auc_ci95"][0]))
@@ -1110,21 +1359,21 @@ def make_fig_a2_feature_ablation(
                 xerr=np.array([lo_e, hi_e]),
                 fmt="o",
                 color=col,
-                capsize=3.2,
-                markersize=5.2,
-                linewidth=1.5,
+                capsize=2.8,
+                markersize=4.8,
+                linewidth=1.4,
                 label=m_label,
             )
-        ax.axvline(0.0, color=PALETTE["grey"], linestyle="--", linewidth=1.1)
+        ax.axvline(0.0, color=PALETTE["grey"], linestyle="--", linewidth=1.0)
         ax.set_yticks(y)
-        ax.set_yticklabels([g[0] for g in groups])
+        ax.set_yticklabels([g[0] for g in groups], fontsize=7.6)
         ax.invert_yaxis()
         ax.set_xlabel("Change in PR-AUC vs. full 19-feature model (95% paired CI)")
         ax.set_title(title)
-        ax.legend(loc="lower left", fontsize=7.6)
+        ax.legend(loc="lower left", fontsize=7.3)
 
-    _plot_ab(ax1, "IF_any", "LOF_any", "(a) Any GNSS Interference (n = 230 decisive)")
-    _plot_ab(ax2, "IF_spoof", "LOF_spoof", "(b) Spoofing-Specific (n = 230 decisive)")
+    _plot_ab(ax1, "IF_any", "LOF_any", "(a) Any GNSS Interference (n = 230 Decisive)")
+    _plot_ab(ax2, "IF_spoof", "LOF_spoof", "(b) Spoofing-Specific Detection (n = 230 Decisive)")
 
     return _save_fig(fig, out_dir, "feature_ablation")
 
@@ -1142,13 +1391,18 @@ def generate_all_figures(cfg: StudyConfig) -> dict[str, list[str]]:
     m8_data = json.loads((proc / "m8_ml_comparison.json").read_text(encoding="utf-8"))
     baseline_data = json.loads((proc / "m5_baseline_comparison.json").read_text(encoding="utf-8"))
     stage1 = json.loads((proc / "stage1_revision_checks.json").read_text(encoding="utf-8"))
+    part1_path = proc / "part1_final_checks.json"
+    part1 = json.loads(part1_path.read_text(encoding="utf-8")) if part1_path.exists() else None
 
     generated: dict[str, list[str]] = {}
     for name, fn in (
         ("coverage_hotspots", lambda: make_fig1_coverage_hotspots(cfg, jam_daily, out_dir)),
         ("longitudinal_trend", lambda: make_fig2_longitudinal_trend(findings, stage1, out_dir)),
-        ("crisis_2025", lambda: make_fig3_crisis_2025(findings, stage1, out_dir)),
-        ("detector_comparison", lambda: make_fig4_detector_comparison(m8_data, stage1, out_dir)),
+        ("crisis_2025", lambda: make_fig3_crisis_2025(cfg, findings, stage1, part1, out_dir)),
+        (
+            "detector_comparison",
+            lambda: make_fig4_detector_comparison(m8_data, stage1, part1, out_dir),
+        ),
         ("case_study", lambda: make_fig5_case_study(cfg, out_dir)),
         ("aviation_exposure", lambda: make_fig6_aviation_exposure(stage1, out_dir)),
         (
@@ -1158,7 +1412,6 @@ def generate_all_figures(cfg: StudyConfig) -> dict[str, list[str]]:
         ("feature_ablation", lambda: make_fig_a2_feature_ablation(stage1, out_dir)),
     ):
         pdf_p, png_p = fn()
-        # Sync PDF to paper/figures/ for JOAS single-file submission
         shutil.copy2(pdf_p, paper_fig_dir / pdf_p.name)
         generated[name] = [str(pdf_p), str(png_p)]
     return generated

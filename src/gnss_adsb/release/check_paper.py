@@ -109,7 +109,16 @@ def audit_manuscript(
     abs_raw = m_abs.group(1).strip() if m_abs else ""
     abs_clean = _strip_tex_text(abs_raw)
     abs_words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9\-/'.]*", abs_clean))
-    abs_numbers = re.findall(r"\b\d+(?:[.,]\d+)?%?", abs_clean)
+    # Count quantitative numbers excluding calendar years (2022-2026) and day-of-month dates
+    abs_no_dates = re.sub(
+        r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+        r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+        r"\s+\d{1,2}(?:\s*[-–—]+\s*\d{1,2})?(?:,?\s+\d{4})?\b",
+        " ",
+        abs_clean,
+    )
+    abs_no_dates = re.sub(r"\b20\d{2}(?:\s*[-–—]+\s*20\d{2})?\b", " ", abs_no_dates)
+    abs_numbers = re.findall(r"\b\d+(?:[.,]\d+)?%?", abs_no_dates)
     abs_has_cite = "\\cite" in abs_raw
 
     # Balanced braces

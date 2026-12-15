@@ -10,7 +10,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12,<3.14"
 authors = [
-    { name = "Muhammed Zohaib" },
+    { name = "Muhammad Zohaib" },
 ]
 dependencies = [
     "dash>=4.5.2",
