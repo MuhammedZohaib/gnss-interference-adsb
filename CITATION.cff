@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0008-7059-5595"
 license: MIT
 repository-code: "https://github.com/MuhammedZohaib/gnss-interference-adsb"
+doi: "10.5281/zenodo.25255956"
 version: "0.1.0"
 date-released: "2026-12-16"
 keywords:
