@@ -125,8 +125,11 @@ def audit_manuscript(
     no_esc = text.replace(r"\{", "").replace(r"\}", "")
     unbalanced = ["main.tex"] if no_esc.count("{") != no_esc.count("}") else []
 
-    # Style checks
-    banned_hits = [w for w in BANNED_WORDS if re.search(rf"\b{re.escape(w)}\b", text, re.I)]
+    # Style checks (exempt scikit-learn technical term "robust scaling")
+    text_for_banned = re.sub(r"\brobust\s+scaling\b", "RESCALING", text, flags=re.I)
+    banned_hits = [
+        w for w in BANNED_WORDS if re.search(rf"\b{re.escape(w)}\b", text_for_banned, re.I)
+    ]
     fig_dot_hits = len(re.findall(r"\bFig\.", text))
 
     # Optional compilation

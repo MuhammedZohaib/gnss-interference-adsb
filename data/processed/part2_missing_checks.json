@@ -1,0 +1,1115 @@
+{
+  "elapsed_sec": 27.55,
+  "check2_d5_direct_distance_fallback": {
+    "all": {
+      "d5_sequences_total": 7158,
+      "d5_sequences_dr": 6520,
+      "d5_sequences_fallback": 638,
+      "d5_sequences_fallback_only_offset": 412,
+      "d5_sequences_fallback_also_speed": 226,
+      "fallback_reason_gs_null": 313,
+      "fallback_reason_trk_null": 269,
+      "fallback_reason_gs_le50": 324,
+      "d5_points_total": 37466,
+      "d5_points_fallback_only": 1363,
+      "events_total_orig": 30262,
+      "events_total_no_fallback": 29895,
+      "d5_events_orig": 9611,
+      "d5_events_no_fallback": 9110,
+      "d5_events_fallback_only": 501,
+      "d5_events_disappeared": 367,
+      "multi_events_orig": 3753,
+      "multi_events_no_fallback": 3649,
+      "multi_events_fallback_only": 104,
+      "d5_sequences_fallback_pct": 8.913,
+      "d5_sequences_fallback_only_offset_pct": 5.756,
+      "d5_events_fallback_only_pct": 5.213,
+      "multi_events_fallback_only_pct": 2.771
+    },
+    "adsbx_readsb_hist": {
+      "d5_sequences_total": 6963,
+      "d5_sequences_dr": 6339,
+      "d5_sequences_fallback": 624,
+      "d5_sequences_fallback_only_offset": 403,
+      "d5_sequences_fallback_also_speed": 221,
+      "fallback_reason_gs_null": 307,
+      "fallback_reason_trk_null": 263,
+      "fallback_reason_gs_le50": 316,
+      "d5_points_total": 30039,
+      "d5_points_fallback_only": 1302,
+      "events_total_orig": 27970,
+      "events_total_no_fallback": 27611,
+      "d5_events_orig": 9348,
+      "d5_events_no_fallback": 8856,
+      "d5_events_fallback_only": 492,
+      "d5_events_disappeared": 359,
+      "multi_events_orig": 3523,
+      "multi_events_no_fallback": 3420,
+      "multi_events_fallback_only": 103,
+      "d5_sequences_fallback_pct": 8.962,
+      "d5_sequences_fallback_only_offset_pct": 5.788,
+      "d5_events_fallback_only_pct": 5.263,
+      "multi_events_fallback_only_pct": 2.924
+    },
+    "adsblol_trace": {
+      "d5_sequences_total": 195,
+      "d5_sequences_dr": 181,
+      "d5_sequences_fallback": 14,
+      "d5_sequences_fallback_only_offset": 9,
+      "d5_sequences_fallback_also_speed": 5,
+      "fallback_reason_gs_null": 6,
+      "fallback_reason_trk_null": 6,
+      "fallback_reason_gs_le50": 8,
+      "d5_points_total": 7427,
+      "d5_points_fallback_only": 61,
+      "events_total_orig": 2292,
+      "events_total_no_fallback": 2284,
+      "d5_events_orig": 263,
+      "d5_events_no_fallback": 254,
+      "d5_events_fallback_only": 9,
+      "d5_events_disappeared": 8,
+      "multi_events_orig": 230,
+      "multi_events_no_fallback": 229,
+      "multi_events_fallback_only": 1,
+      "d5_sequences_fallback_pct": 7.179,
+      "d5_sequences_fallback_only_offset_pct": 4.615,
+      "d5_events_fallback_only_pct": 3.422,
+      "multi_events_fallback_only_pct": 0.435
+    }
+  },
+  "check3a_jump_filtered_subregion_trends": {
+    "total_genuine_adsb_rows": 6296079,
+    "removed_jump_to_recovery_rows": 29570,
+    "removed_pct": 0.47,
+    "pooled_649": {
+      "n_cells": 649,
+      "by_year": {
+        "2022": {
+          "mean_active_cells": 620.8,
+          "total_passes": 407360,
+          "dual_low_pct": {
+            "n_months": 12,
+            "weighted_val": 0.3397,
+            "weighted_ci95": [
+              0.2498,
+              0.4304
+            ],
+            "unweighted_month_mean": 0.3357
+          }
+        },
+        "2023": {
+          "mean_active_cells": 613.0,
+          "total_passes": 433432,
+          "dual_low_pct": {
+            "n_months": 12,
+            "weighted_val": 0.3145,
+            "weighted_ci95": [
+              0.2342,
+              0.3986
+            ],
+            "unweighted_month_mean": 0.3221
+          }
+        },
+        "2024": {
+          "mean_active_cells": 638.9,
+          "total_passes": 495455,
+          "dual_low_pct": {
+            "n_months": 12,
+            "weighted_val": 0.8532,
+            "weighted_ci95": [
+              0.6564,
+              1.0337
+            ],
+            "unweighted_month_mean": 0.8574
+          }
+        },
+        "2025": {
+          "mean_active_cells": 626.6,
+          "total_passes": 481304,
+          "dual_low_pct": {
+            "n_months": 12,
+            "weighted_val": 1.3553,
+            "weighted_ci95": [
+              1.0827,
+              1.6163
+            ],
+            "unweighted_month_mean": 1.3753
+          }
+        },
+        "2026": {
+          "mean_active_cells": 639.9,
+          "total_passes": 517591,
+          "dual_low_pct": {
+            "n_months": 12,
+            "weighted_val": 1.4274,
+            "weighted_ci95": [
+              1.2994,
+              1.5421
+            ],
+            "unweighted_month_mean": 1.4292
+          }
+        }
+      },
+      "ratio_2026_over_2022": 4.2,
+      "step_and_slope": {
+        "pettitt_date": "2024-05-01",
+        "pettitt_K": 896.0,
+        "pettitt_p": 5.9544e-10,
+        "best_bic_step_date": "2024-05-01",
+        "delta_bic_step_minus_linear": -15.26,
+        "linear_r2": 0.6671,
+        "step_r2": 0.7418,
+        "at_bic_break": {
+          "break_date": "2024-05-01",
+          "n_pre_months": 28,
+          "n_post_months": 32,
+          "pre_mean": 0.346,
+          "post_mean": 1.3171,
+          "post_over_pre_ratio": 3.81,
+          "pre_slope_per_yr": 0.0499,
+          "post_slope_per_yr": 0.1527,
+          "post_slope_ci95": [
+            0.0252,
+            0.2701
+          ],
+          "mw_p": 3.3391e-11,
+          "cliffs_delta": 1.0
+        },
+        "at_pettitt_break": {
+          "break_date": "2024-05-01",
+          "n_pre_months": 28,
+          "n_post_months": 32,
+          "pre_mean": 0.346,
+          "post_mean": 1.3171,
+          "post_over_pre_ratio": 3.81,
+          "pre_slope_per_yr": 0.0499,
+          "post_slope_per_yr": 0.1527,
+          "post_slope_ci95": [
+            0.024,
+            0.2623
+          ],
+          "mw_p": 3.3391e-11,
+          "cliffs_delta": 1.0
+        }
+      }
+    },
+    "subregions": {
+      "punjab_border": {
+        "n_cells": 66,
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 61.4,
+            "total_passes": 25793,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.7017,
+              "weighted_ci95": [
+                0.288,
+                1.1328
+              ],
+              "unweighted_month_mean": 0.644
+            }
+          },
+          "2023": {
+            "mean_active_cells": 64.3,
+            "total_passes": 27358,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 3.0265,
+              "weighted_ci95": [
+                2.0025,
+                3.982
+              ],
+              "unweighted_month_mean": 3.105
+            }
+          },
+          "2024": {
+            "mean_active_cells": 63.8,
+            "total_passes": 37837,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 5.8091,
+              "weighted_ci95": [
+                4.6912,
+                6.8355
+              ],
+              "unweighted_month_mean": 5.7286
+            }
+          },
+          "2025": {
+            "mean_active_cells": 63.7,
+            "total_passes": 30132,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 5.8609,
+              "weighted_ci95": [
+                4.3292,
+                7.4084
+              ],
+              "unweighted_month_mean": 5.8159
+            }
+          },
+          "2026": {
+            "mean_active_cells": 64.8,
+            "total_passes": 34817,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 6.9478,
+              "weighted_ci95": [
+                5.853,
+                8.1721
+              ],
+              "unweighted_month_mean": 7.1421
+            }
+          }
+        },
+        "ratio_2026_over_2022": 9.9,
+        "step_and_slope": {
+          "pettitt_date": "2024-05-01",
+          "pettitt_K": 762.0,
+          "pettitt_p": 2.5771e-07,
+          "best_bic_step_date": "2023-05-01",
+          "delta_bic_step_minus_linear": -5.53,
+          "linear_r2": 0.4829,
+          "step_r2": 0.5284,
+          "at_bic_break": {
+            "break_date": "2023-05-01",
+            "n_pre_months": 16,
+            "n_post_months": 44,
+            "pre_mean": 0.7042,
+            "post_mean": 5.8627,
+            "post_over_pre_ratio": 8.33,
+            "pre_slope_per_yr": 0.8839,
+            "post_slope_per_yr": 0.719,
+            "post_slope_ci95": [
+              0.2103,
+              1.2553
+            ],
+            "mw_p": 5.1373e-09,
+            "cliffs_delta": 0.9943
+          },
+          "at_pettitt_break": {
+            "break_date": "2024-05-01",
+            "n_pre_months": 28,
+            "n_post_months": 32,
+            "pre_mean": 2.1256,
+            "post_mean": 6.5534,
+            "post_over_pre_ratio": 3.08,
+            "pre_slope_per_yr": 2.1791,
+            "post_slope_per_yr": -0.2176,
+            "post_slope_ci95": [
+              -1.1755,
+              0.6531
+            ],
+            "mw_p": 1.7171e-08,
+            "cliffs_delta": 0.8504
+          }
+        }
+      },
+      "delhi_hub": {
+        "n_cells": 259,
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 252.4,
+            "total_passes": 198236,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.3688,
+              "weighted_ci95": [
+                0.2633,
+                0.478
+              ],
+              "unweighted_month_mean": 0.3699
+            }
+          },
+          "2023": {
+            "mean_active_cells": 254.8,
+            "total_passes": 213525,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.1531,
+              "weighted_ci95": [
+                0.0977,
+                0.216
+              ],
+              "unweighted_month_mean": 0.1561
+            }
+          },
+          "2024": {
+            "mean_active_cells": 256.1,
+            "total_passes": 230965,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.4637,
+              "weighted_ci95": [
+                0.3191,
+                0.6176
+              ],
+              "unweighted_month_mean": 0.4638
+            }
+          },
+          "2025": {
+            "mean_active_cells": 255.9,
+            "total_passes": 234541,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.0992,
+              "weighted_ci95": [
+                0.8308,
+                1.4294
+              ],
+              "unweighted_month_mean": 1.1008
+            }
+          },
+          "2026": {
+            "mean_active_cells": 256.8,
+            "total_passes": 242772,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.9882,
+              "weighted_ci95": [
+                0.8195,
+                1.1448
+              ],
+              "unweighted_month_mean": 0.9873
+            }
+          }
+        },
+        "ratio_2026_over_2022": 2.68,
+        "step_and_slope": {
+          "pettitt_date": "2024-06-01",
+          "pettitt_K": 841.0,
+          "pettitt_p": 8.0994e-09,
+          "best_bic_step_date": "2024-12-01",
+          "delta_bic_step_minus_linear": -14.23,
+          "linear_r2": 0.4241,
+          "step_r2": 0.5457,
+          "at_bic_break": {
+            "break_date": "2024-12-01",
+            "n_pre_months": 35,
+            "n_post_months": 25,
+            "pre_mean": 0.3165,
+            "post_mean": 1.0343,
+            "post_over_pre_ratio": 3.27,
+            "pre_slope_per_yr": 0.0359,
+            "post_slope_per_yr": -0.005,
+            "post_slope_ci95": [
+              -0.2173,
+              0.1763
+            ],
+            "mw_p": 6.5089e-10,
+            "cliffs_delta": 0.9429
+          },
+          "at_pettitt_break": {
+            "break_date": "2024-06-01",
+            "n_pre_months": 29,
+            "n_post_months": 31,
+            "pre_mean": 0.2632,
+            "post_mean": 0.9452,
+            "post_over_pre_ratio": 3.59,
+            "pre_slope_per_yr": -0.0895,
+            "post_slope_per_yr": 0.1587,
+            "post_slope_ci95": [
+              0.012,
+              0.3064
+            ],
+            "mw_p": 5.2012e-10,
+            "cliffs_delta": 0.9355
+          }
+        }
+      },
+      "other_corridor": {
+        "n_cells": 324,
+        "by_year": {
+          "2022": {
+            "mean_active_cells": 306.9,
+            "total_passes": 183331,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.2575,
+              "weighted_ci95": [
+                0.1906,
+                0.3181
+              ],
+              "unweighted_month_mean": 0.2537
+            }
+          },
+          "2023": {
+            "mean_active_cells": 293.9,
+            "total_passes": 192549,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.108,
+              "weighted_ci95": [
+                0.079,
+                0.1434
+              ],
+              "unweighted_month_mean": 0.1144
+            }
+          },
+          "2024": {
+            "mean_active_cells": 319.0,
+            "total_passes": 226653,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 0.4227,
+              "weighted_ci95": [
+                0.3081,
+                0.5396
+              ],
+              "unweighted_month_mean": 0.4316
+            }
+          },
+          "2025": {
+            "mean_active_cells": 307.0,
+            "total_passes": 216631,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.0059,
+              "weighted_ci95": [
+                0.8417,
+                1.1739
+              ],
+              "unweighted_month_mean": 1.0239
+            }
+          },
+          "2026": {
+            "mean_active_cells": 318.2,
+            "total_passes": 240002,
+            "dual_low_pct": {
+              "n_months": 12,
+              "weighted_val": 1.0708,
+              "weighted_ci95": [
+                0.8946,
+                1.2457
+              ],
+              "unweighted_month_mean": 1.0888
+            }
+          }
+        },
+        "ratio_2026_over_2022": 4.16,
+        "step_and_slope": {
+          "pettitt_date": "2024-04-01",
+          "pettitt_K": 875.0,
+          "pettitt_p": 1.6449e-09,
+          "best_bic_step_date": "2025-01-01",
+          "delta_bic_step_minus_linear": -15.94,
+          "linear_r2": 0.6261,
+          "step_r2": 0.7133,
+          "at_bic_break": {
+            "break_date": "2025-01-01",
+            "n_pre_months": 36,
+            "n_post_months": 24,
+            "pre_mean": 0.2665,
+            "post_mean": 1.0563,
+            "post_over_pre_ratio": 3.96,
+            "pre_slope_per_yr": 0.0822,
+            "post_slope_per_yr": 0.0923,
+            "post_slope_ci95": [
+              -0.1074,
+              0.2817
+            ],
+            "mw_p": 2.2236e-10,
+            "cliffs_delta": 0.9745
+          },
+          "at_pettitt_break": {
+            "break_date": "2024-04-01",
+            "n_pre_months": 27,
+            "n_post_months": 33,
+            "pre_mean": 0.1839,
+            "post_mean": 0.9086,
+            "post_over_pre_ratio": 4.94,
+            "pre_slope_per_yr": -0.0955,
+            "post_slope_per_yr": 0.2682,
+            "post_slope_ci95": [
+              0.1535,
+              0.3752
+            ],
+            "mw_p": 8.3953e-11,
+            "cliffs_delta": 0.982
+          }
+        }
+      }
+    }
+  },
+  "check3b_subregion_events_per_1k_fh": {
+    "constant_footprint_649": {
+      "punjab_border": {
+        "by_year": {
+          "2022": {
+            "events": 16,
+            "flight_hours": 726.0,
+            "rate_per_1k_fh": 22.0385,
+            "ci95": [
+              0.0,
+              64.7029
+            ]
+          },
+          "2023": {
+            "events": 35,
+            "flight_hours": 787.7,
+            "rate_per_1k_fh": 44.4309,
+            "ci95": [
+              21.6549,
+              70.707
+            ]
+          },
+          "2024": {
+            "events": 188,
+            "flight_hours": 1049.7,
+            "rate_per_1k_fh": 179.0979,
+            "ci95": [
+              126.8521,
+              235.7959
+            ]
+          },
+          "2025": {
+            "events": 154,
+            "flight_hours": 808.1,
+            "rate_per_1k_fh": 190.5615,
+            "ci95": [
+              130.0145,
+              253.9668
+            ]
+          },
+          "2026": {
+            "events": 241,
+            "flight_hours": 926.3,
+            "rate_per_1k_fh": 260.1826,
+            "ci95": [
+              194.3001,
+              325.8806
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 11.81
+      },
+      "delhi_hub": {
+        "by_year": {
+          "2022": {
+            "events": 16,
+            "flight_hours": 6784.9,
+            "rate_per_1k_fh": 2.3582,
+            "ci95": [
+              1.1739,
+              3.7635
+            ]
+          },
+          "2023": {
+            "events": 12,
+            "flight_hours": 7422.6,
+            "rate_per_1k_fh": 1.6167,
+            "ci95": [
+              0.6728,
+              2.6196
+            ]
+          },
+          "2024": {
+            "events": 33,
+            "flight_hours": 8106.5,
+            "rate_per_1k_fh": 4.0708,
+            "ci95": [
+              2.3044,
+              6.0942
+            ]
+          },
+          "2025": {
+            "events": 70,
+            "flight_hours": 8341.4,
+            "rate_per_1k_fh": 8.3919,
+            "ci95": [
+              4.0058,
+              15.3973
+            ]
+          },
+          "2026": {
+            "events": 51,
+            "flight_hours": 8612.1,
+            "rate_per_1k_fh": 5.9219,
+            "ci95": [
+              3.9321,
+              7.8743
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 2.51
+      },
+      "other_corridor": {
+        "by_year": {
+          "2022": {
+            "events": 17,
+            "flight_hours": 4511.8,
+            "rate_per_1k_fh": 3.7679,
+            "ci95": [
+              1.2418,
+              6.6507
+            ]
+          },
+          "2023": {
+            "events": 23,
+            "flight_hours": 4703.5,
+            "rate_per_1k_fh": 4.89,
+            "ci95": [
+              2.4993,
+              7.7525
+            ]
+          },
+          "2024": {
+            "events": 66,
+            "flight_hours": 5501.7,
+            "rate_per_1k_fh": 11.9962,
+            "ci95": [
+              7.7218,
+              16.1466
+            ]
+          },
+          "2025": {
+            "events": 115,
+            "flight_hours": 5532.1,
+            "rate_per_1k_fh": 20.7878,
+            "ci95": [
+              13.0288,
+              29.2872
+            ]
+          },
+          "2026": {
+            "events": 28,
+            "flight_hours": 6094.0,
+            "rate_per_1k_fh": 4.5947,
+            "ci95": [
+              3.1321,
+              6.0453
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 1.22
+      }
+    },
+    "all_active_cells": {
+      "punjab_border": {
+        "by_year": {
+          "2022": {
+            "events": 23,
+            "flight_hours": 1428.7,
+            "rate_per_1k_fh": 16.099,
+            "ci95": [
+              1.7297,
+              44.0019
+            ]
+          },
+          "2023": {
+            "events": 92,
+            "flight_hours": 1755.9,
+            "rate_per_1k_fh": 52.395,
+            "ci95": [
+              30.7247,
+              76.7505
+            ]
+          },
+          "2024": {
+            "events": 573,
+            "flight_hours": 2487.9,
+            "rate_per_1k_fh": 230.3135,
+            "ci95": [
+              155.5777,
+              299.8012
+            ]
+          },
+          "2025": {
+            "events": 466,
+            "flight_hours": 2163.4,
+            "rate_per_1k_fh": 215.4034,
+            "ci95": [
+              150.6475,
+              293.9886
+            ]
+          },
+          "2026": {
+            "events": 888,
+            "flight_hours": 2966.1,
+            "rate_per_1k_fh": 299.3863,
+            "ci95": [
+              225.4025,
+              385.4564
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 18.6
+      },
+      "delhi_hub": {
+        "by_year": {
+          "2022": {
+            "events": 17,
+            "flight_hours": 7226.1,
+            "rate_per_1k_fh": 2.3526,
+            "ci95": [
+              1.1047,
+              3.981
+            ]
+          },
+          "2023": {
+            "events": 15,
+            "flight_hours": 7938.8,
+            "rate_per_1k_fh": 1.8894,
+            "ci95": [
+              0.8846,
+              2.9701
+            ]
+          },
+          "2024": {
+            "events": 42,
+            "flight_hours": 8811.5,
+            "rate_per_1k_fh": 4.7665,
+            "ci95": [
+              2.7828,
+              7.1284
+            ]
+          },
+          "2025": {
+            "events": 88,
+            "flight_hours": 9223.9,
+            "rate_per_1k_fh": 9.5404,
+            "ci95": [
+              4.6812,
+              17.3312
+            ]
+          },
+          "2026": {
+            "events": 63,
+            "flight_hours": 9793.6,
+            "rate_per_1k_fh": 6.4328,
+            "ci95": [
+              4.2886,
+              8.4655
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 2.73
+      },
+      "other_corridor": {
+        "by_year": {
+          "2022": {
+            "events": 95,
+            "flight_hours": 10658.1,
+            "rate_per_1k_fh": 8.9134,
+            "ci95": [
+              3.1718,
+              16.9406
+            ]
+          },
+          "2023": {
+            "events": 41,
+            "flight_hours": 8612.0,
+            "rate_per_1k_fh": 4.7608,
+            "ci95": [
+              2.8052,
+              6.9075
+            ]
+          },
+          "2024": {
+            "events": 179,
+            "flight_hours": 11774.0,
+            "rate_per_1k_fh": 15.203,
+            "ci95": [
+              11.5942,
+              18.7843
+            ]
+          },
+          "2025": {
+            "events": 621,
+            "flight_hours": 17542.2,
+            "rate_per_1k_fh": 35.4003,
+            "ci95": [
+              18.8877,
+              58.1846
+            ]
+          },
+          "2026": {
+            "events": 320,
+            "flight_hours": 21128.4,
+            "rate_per_1k_fh": 15.1455,
+            "ci95": [
+              9.0028,
+              21.4322
+            ]
+          }
+        },
+        "ratio_2026_over_2022": 1.7
+      }
+    }
+  },
+  "check3c_clean_clone_make_figures": {
+    "zip_used": "C:\\work\\Research\\RSP-01\\data\\release\\gnss_adsb_aggregates_v0.1.0.zip",
+    "unpacked_file_count": 28,
+    "make_figures_command": "python -m gnss_adsb.viz.figures",
+    "make_figures_returncode": 1,
+    "make_figures_error_tail": "  File \"C:\\work\\Research\\RSP-01\\.venv\\Lib\\site-packages\\polars\\lazyframe\\engine.py\", line 410, in collect\n    return wrap_df(ldf.collect(self.name, callback))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: The system cannot find the file specified. (os error 2): data/processed/jamming_daily_h3_res5.parquet",
+    "individual_figures": {
+      "Fig1_coverage_hotspots": {
+        "status": "FAIL",
+        "error": "FileNotFoundError: The system cannot find the file specified. (os error 2): data/processed/jamming_daily_h3_res5.parquet"
+      },
+      "Fig2_longitudinal_trend": {
+        "status": "PASS",
+        "pdf_kb": 40.4
+      },
+      "Fig3_crisis_2025": {
+        "status": "PASS",
+        "pdf_kb": 58.4
+      },
+      "Fig4_detector_comparison": {
+        "status": "PASS",
+        "pdf_kb": 39.4
+      },
+      "Fig5_case_study": {
+        "status": "FAIL",
+        "error": "FileNotFoundError: The system cannot find the path specified. (os error 3): data/interim/gold_viz_cache/gs_056.parquet"
+      },
+      "Fig6_aviation_exposure": {
+        "status": "PASS",
+        "pdf_kb": 43.6
+      },
+      "FigA1_baseline_comparison": {
+        "status": "PASS",
+        "pdf_kb": 43.0
+      },
+      "FigA2_feature_ablation": {
+        "status": "PASS",
+        "pdf_kb": 37.1
+      }
+    },
+    "interactive_map_returncode": 1,
+    "interactive_map_error_tail": "  File \"C:\\work\\Research\\RSP-01\\.venv\\Lib\\site-packages\\polars\\lazyframe\\engine.py\", line 410, in collect\n    return wrap_df(ldf.collect(self.name, callback))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: The system cannot find the file specified. (os error 2): data/processed/jamming_daily_h3_res5.parquet"
+  },
+  "check3d_released_event_and_label_columns": {
+    "zip_file": "data\\release\\gnss_adsb_aggregates_v0.1.0.zip",
+    "all_zip_members": [
+      "data/jamming_daily_h3_res4_adsblol_odbl.csv",
+      "data/jamming_daily_h3_res4_adsblol_odbl.parquet",
+      "data/jamming_daily_h3_res5_adsblol_odbl.csv",
+      "data/jamming_daily_h3_res5_adsblol_odbl.parquet",
+      "data/jamming_hourly_h3_res5_adsblol_odbl.parquet",
+      "data/spoofing_events_adsblol_odbl.csv",
+      "data/spoofing_events_adsblol_odbl.parquet",
+      "docs/CITATION.cff",
+      "docs/DATA_CARD.md",
+      "docs/FINDINGS.md",
+      "docs/LABEL_PROTOCOL.md",
+      "docs/LICENSE",
+      "docs/LICENSE-DATA",
+      "docs/M8_ML_COMPARISON.md",
+      "docs/README.md",
+      "gold/labels_round1.csv",
+      "gold/labels_round2.csv",
+      "gold/sample_manifest.csv",
+      "metrics/m4_qa_summary.json",
+      "metrics/m5_baseline_comparison.json",
+      "metrics/m5_sensitivity.json",
+      "metrics/m6_spoofing_summary.json",
+      "metrics/m7_gold_summary.json",
+      "metrics/m7_kappa_summary.json",
+      "metrics/m7_sample_summary.json",
+      "metrics/m8_ml_comparison.json",
+      "metrics/m9_findings.json",
+      "metrics/stage1_revision_checks.json"
+    ],
+    "event_and_label_files": {
+      "data/spoofing_events_adsblol_odbl.csv": {
+        "format": "csv",
+        "rows": 2292,
+        "columns": [
+          "event_id",
+          "date",
+          "source",
+          "start_utc",
+          "end_utc",
+          "duration_sec",
+          "primary_h3_cell",
+          "h3_cells",
+          "n_h3_cells",
+          "centroid_lat",
+          "centroid_lon",
+          "d1_kinematic",
+          "d2_convergence",
+          "d3_altitude",
+          "d4_mlat",
+          "d5_integrity_seq",
+          "n_detectors_triggered",
+          "severity",
+          "n_aircraft_affected",
+          "trigger_points",
+          "max_implied_speed_kmh",
+          "max_alt_residual_ft",
+          "max_mlat_dist_km",
+          "max_recovery_offset_km",
+          "min_nic"
+        ],
+        "dtypes": {
+          "event_id": "String",
+          "date": "String",
+          "source": "String",
+          "start_utc": "String",
+          "end_utc": "String",
+          "duration_sec": "Float64",
+          "primary_h3_cell": "String",
+          "h3_cells": "String",
+          "n_h3_cells": "Int64",
+          "centroid_lat": "Float64",
+          "centroid_lon": "Float64",
+          "d1_kinematic": "Boolean",
+          "d2_convergence": "Boolean",
+          "d3_altitude": "Boolean",
+          "d4_mlat": "Boolean",
+          "d5_integrity_seq": "Boolean",
+          "n_detectors_triggered": "Int64",
+          "severity": "String",
+          "n_aircraft_affected": "Int64",
+          "trigger_points": "Int64",
+          "max_implied_speed_kmh": "Float64",
+          "max_alt_residual_ft": "Float64",
+          "max_mlat_dist_km": "String",
+          "max_recovery_offset_km": "Float64",
+          "min_nic": "Int64"
+        }
+      },
+      "data/spoofing_events_adsblol_odbl.parquet": {
+        "format": "parquet",
+        "rows": 2292,
+        "columns": [
+          "event_id",
+          "date",
+          "source",
+          "start_utc",
+          "end_utc",
+          "duration_sec",
+          "primary_h3_cell",
+          "h3_cells",
+          "n_h3_cells",
+          "centroid_lat",
+          "centroid_lon",
+          "d1_kinematic",
+          "d2_convergence",
+          "d3_altitude",
+          "d4_mlat",
+          "d5_integrity_seq",
+          "n_detectors_triggered",
+          "severity",
+          "n_aircraft_affected",
+          "trigger_points",
+          "max_implied_speed_kmh",
+          "max_alt_residual_ft",
+          "max_mlat_dist_km",
+          "max_recovery_offset_km",
+          "min_nic"
+        ],
+        "dtypes": {
+          "event_id": "String",
+          "date": "String",
+          "source": "String",
+          "start_utc": "Datetime(time_unit='ms', time_zone='UTC')",
+          "end_utc": "Datetime(time_unit='ms', time_zone='UTC')",
+          "duration_sec": "Float64",
+          "primary_h3_cell": "String",
+          "h3_cells": "String",
+          "n_h3_cells": "Int32",
+          "centroid_lat": "Float64",
+          "centroid_lon": "Float64",
+          "d1_kinematic": "Boolean",
+          "d2_convergence": "Boolean",
+          "d3_altitude": "Boolean",
+          "d4_mlat": "Boolean",
+          "d5_integrity_seq": "Boolean",
+          "n_detectors_triggered": "Int8",
+          "severity": "String",
+          "n_aircraft_affected": "Int32",
+          "trigger_points": "Int32",
+          "max_implied_speed_kmh": "Float64",
+          "max_alt_residual_ft": "Float64",
+          "max_mlat_dist_km": "Float64",
+          "max_recovery_offset_km": "Float64",
+          "min_nic": "Int16"
+        }
+      },
+      "docs/LABEL_PROTOCOL.md": {
+        "format": "md",
+        "bytes": 9277
+      },
+      "gold/labels_round1.csv": {
+        "format": "csv",
+        "rows": 280,
+        "columns": [
+          "sample_id",
+          "round",
+          "label",
+          "note",
+          "blind_mode",
+          "labeled_at_utc"
+        ],
+        "dtypes": {
+          "sample_id": "String",
+          "round": "Int64",
+          "label": "String",
+          "note": "String",
+          "blind_mode": "Boolean",
+          "labeled_at_utc": "String"
+        }
+      },
+      "gold/labels_round2.csv": {
+        "format": "csv",
+        "rows": 56,
+        "columns": [
+          "sample_id",
+          "round",
+          "label",
+          "note",
+          "blind_mode",
+          "labeled_at_utc"
+        ],
+        "dtypes": {
+          "sample_id": "String",
+          "round": "Int64",
+          "label": "String",
+          "note": "String",
+          "blind_mode": "Boolean",
+          "labeled_at_utc": "String"
+        }
+      },
+      "gold/sample_manifest.csv": {
+        "format": "csv",
+        "rows": 280,
+        "columns": [
+          "sample_id",
+          "date",
+          "source",
+          "period",
+          "region",
+          "stratum",
+          "is_flagged_candidate",
+          "detectors_triggered",
+          "source_event_id",
+          "primary_h3_cell",
+          "centroid_lat",
+          "centroid_lon",
+          "start_ms",
+          "end_ms"
+        ],
+        "dtypes": {
+          "sample_id": "String",
+          "date": "String",
+          "source": "String",
+          "period": "String",
+          "region": "String",
+          "stratum": "String",
+          "is_flagged_candidate": "Boolean",
+          "detectors_triggered": "String",
+          "source_event_id": "String",
+          "primary_h3_cell": "String",
+          "centroid_lat": "Float64",
+          "centroid_lon": "Float64",
+          "start_ms": "Int64",
+          "end_ms": "Int64"
+        }
+      }
+    }
+  }
+}

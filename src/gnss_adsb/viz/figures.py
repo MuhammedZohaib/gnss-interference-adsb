@@ -455,8 +455,10 @@ def make_fig3_crisis_2025(
     if part1 and "crisis_constant_163_cells" in part1:
         cells_163 = list(part1["crisis_constant_163_cells"])
     else:
-        # Fallback: compute directly from adsb.lol daily parquet if available
+        # Fallback: compute directly from adsb.lol daily parquet (local or public ODbL filename)
         p_lol = cfg.paths.processed_dir / "jamming_daily_h3_res5_adsblol.parquet"
+        if not p_lol.exists():
+            p_lol = cfg.paths.processed_dir / "jamming_daily_h3_res5_adsblol_odbl.parquet"
         if p_lol.exists():
             df_lol = pl.read_parquet(p_lol)
             cells_163 = (
@@ -723,7 +725,7 @@ def make_fig4_detector_comparison(
         ("Iso. Forest (Calibrated)", "ML_IF_val_cal", PALETTE["teal"]),
         ("LOF (Calibrated)", "ML_LOF_val_cal", PALETTE["teal"]),
         ("MLP-AE (Calibrated)", "ML_SEQ_AE_val_cal", PALETTE["teal"]),
-        ("Z-score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["teal"]),
+        ("Score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["teal"]),
     ]
 
     def _plot_panel(
@@ -788,7 +790,7 @@ def make_fig4_detector_comparison(
         ("Iso. Forest (Calibrated)", "ML_IF_val_cal", PALETTE["purple"]),
         ("LOF (Calibrated)", "ML_LOF_val_cal", PALETTE["purple"]),
         ("MLP-AE (Calibrated)", "ML_SEQ_AE_val_cal", PALETTE["purple"]),
-        ("Z-score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["purple"]),
+        ("Score ensemble (Cal.)", "ML_ENSEMBLE_val_cal", PALETTE["purple"]),
     ]
     _plot_panel(
         ax2,
