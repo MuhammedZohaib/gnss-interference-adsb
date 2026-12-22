@@ -1,8 +1,8 @@
 Dear Editors of the *Journal of Open Aviation Science*,
 
-Please consider our manuscript, **"GNSS Interference over Pakistan and Northwest India, 2022–2026: Evidence from ADS-B Data"**, for publication as a research article in the *Journal of Open Aviation Science*.
+Please consider my manuscript, **"GNSS Interference over Pakistan and Northwest India, 2022–2026: Evidence from ADS-B Data"**, for publication as a research article in the *Journal of Open Aviation Science*.
 
-We analyze crowdsourced ADS-B data over Pakistan and northwest India from 60 monthly sampled days (2022–2026) and 57 consecutive days around the April–May 2025 India–Pakistan crisis, excluding database-flagged military flights. Our study offers three contributions:
+I analyze crowdsourced ADS-B data over Pakistan and northwest India from 60 monthly sampled days (2022–2026) and 57 consecutive days around the April–May 2025 India–Pakistan crisis, excluding database-flagged military flights. This study offers three contributions:
 
 1. **Footprint-controlled five-year baseline:** On a fixed set of well-covered cells, the share of civil passes with degraded navigation integrity rose from 0.34% in 2022 to 1.5% in 2026, with the clearest pooled change around May 2024 and highest, earlier-rising levels along the Punjab border.
 2. **Traffic- and footprint-controlled crisis analysis:** During hostilities on May 6–11, 2025, civil traffic in the available daily coverage fell by 36%, with no significant change in the fixed-weight interference share; this coverage did not include the border itself.
